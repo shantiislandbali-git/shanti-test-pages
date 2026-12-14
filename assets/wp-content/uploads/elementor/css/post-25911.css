@@ -83,7 +83,7 @@
 	font-style: normal;
 	font-weight: normal;
 	font-display: auto;
-	src: url('/shanti-test-pages/assets/wp-content/uploads/2025/11/ABCGintoNord-Medium.woff2') format('woff2');
+	src: url('../../2025/11/ABCGintoNord-Medium.woff2') format('woff2');
 }
 /* End Custom Fonts CSS */
 /* Start Custom Fonts CSS */@font-face {
@@ -91,13 +91,13 @@
 	font-style: normal;
 	font-weight: normal;
 	font-display: auto;
-	src: url('/shanti-test-pages/assets/wp-content/uploads/2025/11/ABCOracleCyrillic-Book.woff2') format('woff2');
+	src: url('../../2025/11/ABCOracleCyrillic-Book.woff2') format('woff2');
 }
 @font-face {
 	font-family: 'Oracle Cyrillic';
 	font-style: normal;
 	font-weight: bold;
 	font-display: auto;
-	src: url('/shanti-test-pages/assets/wp-content/uploads/2025/11/ABCOracleCyrillic-Medium.woff2') format('woff2');
+	src: url('../../2025/11/ABCOracleCyrillic-Medium.woff2') format('woff2');
 }
 /* End Custom Fonts CSS */
