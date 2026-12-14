@@ -24,8 +24,8 @@
 
 	/* Section indices (0-based, matching ScrollSystem) at which the selector
 	   shows / hides as you scroll through the course range. */
-	const SHOW_AT = [3, 5, 20, 21];
-	const HIDE_AT = [2, 6, 19, 22];
+	const SHOW_AT = [3, 5, 8, 20, 21];
+	const HIDE_AT = [2, 6, 7, 9, 19, 22];
 	const SHOW_DELAY_MS = 1000;
 
 	function init() {
