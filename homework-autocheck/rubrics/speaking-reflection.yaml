@@ -1,0 +1,11 @@
+topic: Speaking Reflection
+module: 3
+task: Choose a topic close to your heart, speak about it within a week, and submit a short reflection on public speaking and teaching presence.
+criteria:
+  - id: topic_and_talk
+    text: Names the topic and confirms the talk happened.
+    weight: 2
+  - id: reflection
+    text: Reflects on voice, presence, nerves, what to improve.
+    weight: 2
+approve_if: "Talk done and a genuine reflection."

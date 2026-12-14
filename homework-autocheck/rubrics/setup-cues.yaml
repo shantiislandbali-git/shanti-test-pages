@@ -1,0 +1,27 @@
+topic: Setup Cues
+module: 1
+task: >
+  Write setup cues for the sun salutations taught in the course
+  (Hatha Surya Namaskar, Ashtanga Surya Namaskara A and B).
+criteria:
+  - id: all_sequences
+    text: All three sequences are present (Hatha, Ashtanga A, Ashtanga B).
+    weight: 3
+    must_mention: ["hatha", "surya a|namaskara a|sun salutation a", "surya b|namaskara b|sun salutation b"]
+  - id: breath_first
+    text: Each cue starts with the breath (Inhale / Exhale), then the body part, then the direction.
+    weight: 3
+    must_mention: ["inhale", "exhale"]
+  - id: ashtanga_no_plank
+    text: In Ashtanga, exhale straight into chaturanga; no plank and no breath retention.
+    weight: 2
+  - id: samasthiti
+    text: Samasthiti has the arms by the sides (not palms in prayer); ujjayi is introduced at the start.
+    weight: 1
+  - id: hatha_breath
+    text: Hatha - inhale stepping back into the lunge, hold for plank, exhale knees-chest-chin; no halfway lift; finish in Tadasana.
+    weight: 2
+  - id: spoken_words
+    text: Written as words the teacher would say in class, not notes to self.
+    weight: 1
+approve_if: "No missing sequence and no breath-order errors in more than one pose."

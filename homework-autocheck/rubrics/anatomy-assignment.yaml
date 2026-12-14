@@ -1,0 +1,11 @@
+topic: Anatomy Assignment
+module: 2
+task: Short anatomy assignment - spine mechanics, planes and axes, or joints.
+criteria:
+  - id: accurate
+    text: Facts are accurate (vertebrae counts, primary/secondary curves, disc movement in flexion/extension, facet joints).
+    weight: 4
+  - id: applied
+    text: Connects the anatomy to teaching or practice.
+    weight: 1
+approve_if: "No factual errors."

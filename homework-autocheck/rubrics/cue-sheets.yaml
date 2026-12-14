@@ -1,0 +1,11 @@
+topic: Cue Sheets
+module: 3
+task: Cue sheets for Surya Namaskara B and the standing postures covered in the alignment lab.
+criteria:
+  - id: surya_b
+    text: Full Surya B with breath-first setup cues.
+    weight: 3
+  - id: standing
+    text: Standing postures from the alignment lab, each with setup and one to three additional cues.
+    weight: 3
+approve_if: "Surya B complete and standing postures covered."

@@ -1,0 +1,9 @@
+topic: Student Feedback Form
+module: 3
+task: Upload the feedback form from an in-person student after teaching them the sequence.
+human_only: true
+criteria:
+  - id: form
+    text: Form attached and opens.
+    weight: 1
+approve_if: "Always hand to a human."

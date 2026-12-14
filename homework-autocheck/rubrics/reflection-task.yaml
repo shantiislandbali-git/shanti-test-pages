@@ -1,0 +1,14 @@
+topic: Reflection Task
+module: 1
+task: Clarify the qualities of a good teacher and how you would like to embody them.
+criteria:
+  - id: qualities
+    text: Names qualities of a good teacher (e.g. own regular practice, preparation, respect, listening, safe space).
+    weight: 3
+  - id: embody
+    text: Second half - explains how the student personally wants to embody them.
+    weight: 3
+  - id: own_practice
+    text: Mentions the teacher's own regular self-practice (if missing, suggest it gently).
+    weight: 1
+approve_if: "Both halves are answered."

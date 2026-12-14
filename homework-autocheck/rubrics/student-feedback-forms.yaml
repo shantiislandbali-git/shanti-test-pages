@@ -1,0 +1,9 @@
+topic: Student Feedback Forms
+module: 2
+task: Upload feedback forms from at least two in-person students after teaching them.
+human_only: true
+criteria:
+  - id: two_forms
+    text: At least two forms attached and the links open.
+    weight: 1
+approve_if: "Always hand to a human: files must be opened by a person."
