@@ -24,11 +24,10 @@
 
 	/* Section indices (0-based, matching ScrollSystem) at which the selector
 	   shows / hides as you scroll through the course range. */
-	const SHOW_AT = [3, 5, 8, 20, 21];
-	const HIDE_AT = [2, 6, 7, 9, 19, 22];
-	/* Sections with a Light Green background (Testimonials, YTT Calendar, Invitation in the
-	   Figma prototype): the toggle switches to dark labels there (see hybrid/figma-fixes.css). */
-	const LIGHT_AT = [19, 21, 22];
+	/* Figma prototype "Product 2": the toggle is drawn once, at "First part" (section 3). It is the
+	   single control; the choice is shared state (.section-10-days / .section-20-days / .section-days-change
+	   toggle for the whole page), so prices and dates in every section follow it. */
+	const SHOW_AT = [3];
 	const SHOW_DELAY_MS = 1000;
 
 	function init() {
@@ -48,6 +47,7 @@
 		const sectionsDaysChange = document.querySelectorAll('.section-days-change');
 
 		let showingTwentyDays = false;
+		let showTimer = null;
 
 		if (window.EventEmitter) {
 			window.EventEmitter.on('onStartChangingSection', function (data) {
@@ -88,13 +88,12 @@
 		}
 
 		function updateSelectorVisibility(newSection) {
-			daysSelector.classList.toggle('on-light', LIGHT_AT.indexOf(newSection) !== -1);
+			clearTimeout(showTimer);
 			if (SHOW_AT.indexOf(newSection) !== -1) {
-				setTimeout(function () {
+				showTimer = setTimeout(function () {
 					daysSelector.classList.add('active');
 				}, SHOW_DELAY_MS);
-			}
-			if (HIDE_AT.indexOf(newSection) !== -1) {
+			} else {
 				daysSelector.classList.remove('active');
 			}
 		}

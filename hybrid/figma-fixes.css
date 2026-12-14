@@ -45,7 +45,10 @@ body .si-figma-dark :is(h1, h2, h3, h4, p, span, li, strong, em, a, label, div):
 /* part titles */
 body .si-figma-dark .elementor-element.elementor-element-1aadc282 h2,
 body .si-figma-dark .elementor-element.elementor-element-5cc6f405 h2,
-body .si-figma-dark .elementor-element.elementor-element-507e9ff4 h2 {
+body .si-figma-dark .elementor-element.elementor-element-507e9ff4 h2,
+body .si-figma-dark .elementor-element.elementor-element-796f3035 h2,
+body .si-figma-dark .elementor-element.elementor-element-18a67433 h2,
+body .si-figma-dark .elementor-element.elementor-element-584556f8 h2 {
 	color: #6DE25B !important;
 }
 
@@ -79,13 +82,15 @@ body .si-figma-dark .si-slider.mobile-dark-controls .navigation-container .dots-
 /* primary buttons: Light Green fill, Dark Green label */
 body .elementor-element-3910893b .elementor-button,
 body .elementor-element-59e339db .elementor-button,
-body .elementor-element-4a55b37d .elementor-button {
+body .elementor-element-4a55b37d .elementor-button,
+body .elementor-element-5b4ef402 .elementor-button {
 	background: #6DE25B !important;
 	border-color: #6DE25B !important;
 }
 body .elementor-element-3910893b .elementor-button .elementor-button-text,
 body .elementor-element-59e339db .elementor-button .elementor-button-text,
-body .elementor-element-4a55b37d .elementor-button .elementor-button-text {
+body .elementor-element-4a55b37d .elementor-button .elementor-button-text,
+body .elementor-element-5b4ef402 .elementor-button .elementor-button-text {
 	color: #0A3835 !important;
 }
 
@@ -144,15 +149,6 @@ body .si-days-selector .selector.active .text-right {
 body .si-days-selector .text-right,
 body .si-days-selector .selector.active .text-left {
 	color: rgba(255, 255, 255, 0.3);
-}
-/* over the Light Green sections the labels turn Dark Green */
-body .si-days-selector.on-light .text-left,
-body .si-days-selector.on-light .selector.active .text-right {
-	color: #0A3835;
-}
-body .si-days-selector.on-light .text-right,
-body .si-days-selector.on-light .selector.active .text-left {
-	color: rgba(10, 56, 53, 0.3);
 }
 
 /* ===================== D. TYPE DETAILS ===================== */
@@ -234,15 +230,60 @@ body .si-figma-dark .si-carousel.dark-controls .indicator.active span {
 	color: #FFFFFF !important;
 }
 
-/* ===================== F. MOBILE ===================== */
-/* The 10/20 toggle is a fixed overlay at the top of the screen. On phones it is taller than
-   the headers of Course structure and YTT Calendar and covered their titles; push those
-   sections' content below it. */
+/* ===================== F. MOBILE (375px frame "product mobile") ===================== */
+/* Prototype mobile: H1 36/100%, S1 32/110%, lead 20/120%, section labels 12-14, hero text block
+   starts at top 184. The 10/20 toggle is shown only at "First part" (see days-selector.js), so the
+   earlier paddings that moved the Course structure / Calendar headers under it are gone. */
 @media (max-width: 767px) {
-	body .elementor-element-5f9e03b5 > .elementor-element > .elementor-element:first-child {
-		padding-top: 19vw !important;
+	/* hero: text block at 184px from the top, subtitle 18px / 110% */
+	body .elementor-element-77f52a64 {
+		padding-top: 184px !important;
 	}
-	body .elementor-element-5e3f012 .elementor-element-7510f5c3 {
-		padding-top: 37vw !important;
+	body .elementor-element-65695faf,
+	body .elementor-element-65695faf p {
+		font-size: 18px !important;
+		line-height: 1.1 !important;
 	}
+	/* S1 headings */
+	body .elementor-element-4c05ae4 .elementor-heading-title,
+	body .elementor-element-4b63d01e .elementor-heading-title {
+		font-size: 32px !important;
+		line-height: 1.1 !important;
+	}
+	/* lead paragraphs 20 / 120% */
+	body :is(.elementor-element-3b343f75, .elementor-element-634e68cd,
+		.elementor-element-169dcc4c, .elementor-element-455cd5c7),
+	body :is(.elementor-element-3b343f75, .elementor-element-634e68cd,
+		.elementor-element-169dcc4c, .elementor-element-455cd5c7) p {
+		font-size: 20px !important;
+		line-height: 1.2 !important;
+	}
+	/* room cards: title 36 / 100%, description 18 / 140% */
+	body #accommodations .elementor-widget-heading:has(+ .elementor-widget-text-editor p.p1) .elementor-heading-title {
+		font-size: 36px !important;
+		line-height: 1 !important;
+	}
+	body #accommodations .elementor-widget-text-editor p.p1 {
+		font-size: 18px !important;
+		line-height: 1.4 !important;
+	}
+	/* calendar rows: 24 / 110% */
+	body #schedule .elementor-widget-heading span.elementor-heading-title {
+		line-height: 1.1 !important;
+	}
+	/* section labels "Testimonials" and "Book Your Journey" are 12px in the prototype */
+	body :is(.elementor-element-2da5f177, .elementor-element-1b286566) .elementor-heading-title {
+		font-size: 12px !important;
+	}
+}
+
+/* ===================== G. TEST-COPY ICON PATHS ===================== */
+/* The theme's inline :root icon variables use paths relative to the live site; in the GitHub
+   Pages copy they 404 (accordion "+", sound icons). Re-point them at the copied icons. This file
+   exists only in the test copy. */
+html:root {
+	--shanti-site-icon-plus: url('../../core/assets/icons/ShantiIsland_Site-Icon-Plus.svg');
+	--shanti-site-icon-right-arrow: url('../../core/assets/icons/ShantiIsland_Site-Icon-RightArrow.svg');
+	--shanti-site-icon-sound-on: url('../../core/assets/icons/ShantiIsland_Site-Icon-SoundOn.svg');
+	--shanti-site-icon-sound-off: url('../../core/assets/icons/ShantiIsland_Site-Icon-SoundOff.svg');
 }
