@@ -1,0 +1,248 @@
+/* hybrid/figma-fixes.css
+ * Test-copy overrides that bring /hybrid/ in line with the Figma prototype "Product 2"
+ * (frame 1440x25885, CSS export of 14.12.2026). Loaded after product.css; the shared theme
+ * CSS is not touched.
+ *
+ * Palette of the prototype:
+ *   Dark Green  #0A3835  section background
+ *   Light Green #6DE25B  accent: part titles, primary buttons, and the Testimonials /
+ *                        YTT Calendar / Invitation backgrounds
+ *   White text on dark; tag fill white 10%; secondary text / inactive labels white 30%
+ *
+ * The live theme paints the 10-day layout beige/pink and the 20-day layout dark green
+ * (the --*-20days variables). The prototype is dark green throughout, so the 10-day layout
+ * gets the 20-day look here. Sections are marked in index.html with
+ *   .si-figma-dark   (Parts 1-3, WhatsApp, devotion slider, Course structure, gurus,
+ *                     accommodations)
+ *   .si-figma-light  (Testimonials, YTT Calendar, Invitation)
+ * Fonts are not overridden: the site already loads ABC Oracle Cyrillic (Book/Medium) and
+ * ABC Ginto Nord, which are the prototype's faces (Book = 350, Medium = 500).
+ */
+
+/* ===================== A. DARK GREEN SECTIONS ===================== */
+
+/* backgrounds (the beige containers of the 10-day layout) */
+body .elementor-element-872bc65,
+body .elementor-element-ef70fa3,
+body .elementor-element-0c5ff4e,
+body .elementor-element-4b4510ab,
+body .elementor-element-3910893b,
+body .elementor-element-66d07101,
+body .elementor-element-59e339db,
+body .elementor-element-a28dd68,
+body .elementor-element-372872a3,
+body .elementor-element-6935e2cf,
+body .elementor-element-1417878a,
+body .elementor-element-23a6193c {
+	background-color: #0A3835 !important;
+}
+
+/* text */
+body .si-figma-dark :is(h1, h2, h3, h4, p, span, li, strong, em, a, label, div):not(.elementor-button-text) {
+	color: #FFFFFF !important;
+}
+
+/* part titles */
+body .si-figma-dark .elementor-element.elementor-element-1aadc282 h2,
+body .si-figma-dark .elementor-element.elementor-element-5cc6f405 h2,
+body .si-figma-dark .elementor-element.elementor-element-507e9ff4 h2 {
+	color: #6DE25B !important;
+}
+
+/* tags */
+body .si-figma-dark .si-tag {
+	background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* carousel / slider controls */
+body .si-figma-dark .indicator:not(.active) span {
+	color: rgba(255, 255, 255, 0.3) !important;
+}
+body .si-figma-dark .si-carousel.dark-controls .navigation-container .dots {
+	color: rgba(255, 255, 255, 0.3) !important;
+}
+body .si-figma-dark .si-slider.dark-controls .arrows-container .arrow,
+body .si-figma-dark .si-carousel.dark-controls .arrows-container .arrow {
+	color: #FFFFFF !important;
+}
+body .si-figma-dark .si-slider.dark-controls .dots-container .dot,
+body .si-figma-dark .si-carousel.dark-controls .dots-container .dot,
+body .si-figma-dark .si-slider.mobile-dark-controls .navigation-container .dots-container .dot {
+	background: rgba(255, 255, 255, 0.3) !important;
+}
+body .si-figma-dark .si-slider.dark-controls .dots-container .indicator,
+body .si-figma-dark .si-carousel.dark-controls .dots-container .indicator,
+body .si-figma-dark .si-slider.mobile-dark-controls .navigation-container .dots-container .indicator {
+	background: #FFFFFF !important;
+}
+
+/* primary buttons: Light Green fill, Dark Green label */
+body .elementor-element-3910893b .elementor-button,
+body .elementor-element-59e339db .elementor-button,
+body .elementor-element-4a55b37d .elementor-button {
+	background: #6DE25B !important;
+	border-color: #6DE25B !important;
+}
+body .elementor-element-3910893b .elementor-button .elementor-button-text,
+body .elementor-element-59e339db .elementor-button .elementor-button-text,
+body .elementor-element-4a55b37d .elementor-button .elementor-button-text {
+	color: #0A3835 !important;
+}
+
+/* booking buttons: "Full Payment" = white fill / Dark Green label,
+   "Deposit" and other secondary buttons = white outline / white label.
+   (Selected by their existing data-content-name; the payment stubs are not touched.) */
+body .si-figma-dark a.elementor-button[data-content-name="Full Payment"] {
+	background: #FFFFFF !important;
+	border-color: #FFFFFF !important;
+}
+body .si-figma-dark a.elementor-button[data-content-name="Full Payment"] .elementor-button-text {
+	color: #0A3835 !important;
+}
+body .si-figma-dark a.elementor-button[data-content-name="Deposit"],
+body .elementor-element-372872a3 .elementor-button {
+	background: transparent !important;
+	border-color: #FFFFFF !important;
+}
+body .si-figma-dark a.elementor-button[data-content-name="Deposit"] .elementor-button-text,
+body .elementor-element-372872a3 .elementor-button .elementor-button-text {
+	color: #FFFFFF !important;
+}
+
+/* ===================== B. LIGHT GREEN SECTIONS ===================== */
+/* Testimonials, YTT Calendar, Invitation: Light Green background, Dark Green text */
+body .elementor-element-255af102,
+body .elementor-element-7510f5c3,
+body .elementor-element-11d08553,
+body .elementor-element-2f0ae3f2,
+body .elementor-element-6275f256 {
+	background-color: #6DE25B !important;
+}
+body .si-figma-light {
+	background-color: #6DE25B !important;
+}
+/* light sections: Dark Green text, fields and buttons (calendar, invitation form) */
+body .si-figma-light :is(h1, h2, h3, h4, p, span, li, strong, em, a, label, div):not(.elementor-button-text):not(.elementor-button-content-wrapper) {
+	color: #0A3835;
+}
+
+/* ===================== C. 10 / 20 DAYS TOGGLE ===================== */
+/* Prototype: pill white 30% with blur, Light Green track, Dark Green knob,
+   labels white (active) / white 30% (inactive). */
+body .si-days-selector .selector {
+	background: rgba(255, 255, 255, 0.3);
+	backdrop-filter: blur(7.5px);
+}
+body .si-days-selector .toggle-btn .bg,
+body .si-days-selector .selector.active .bg {
+	background: #6DE25B;
+}
+body .si-days-selector .text-left,
+body .si-days-selector .selector.active .text-right {
+	color: #FFFFFF;
+}
+body .si-days-selector .text-right,
+body .si-days-selector .selector.active .text-left {
+	color: rgba(255, 255, 255, 0.3);
+}
+/* over the Light Green sections the labels turn Dark Green */
+body .si-days-selector.on-light .text-left,
+body .si-days-selector.on-light .selector.active .text-right {
+	color: #0A3835;
+}
+body .si-days-selector.on-light .text-right,
+body .si-days-selector.on-light .selector.active .text-left {
+	color: rgba(10, 56, 53, 0.3);
+}
+
+/* ===================== D. TYPE DETAILS ===================== */
+/* "Lead" paragraphs set in ABC Oracle Book in the prototype: line-height 120%, tracking -0.01em
+   (Part 1 lead lines, Part 3 stories, gurus intro). The accommodations intro is 130%, not 140%. */
+body :is(.elementor-element-9a01a19, .elementor-element-364ee492, .elementor-element-7e1fa836,
+	.elementor-element-1227ba79, .elementor-element-5d6b24b1, .elementor-element-2f9df8e0,
+	.elementor-element-7efb5a55, .elementor-element-27f9f308, .elementor-element-d7a4e1c,
+	.elementor-element-61e2616f, .elementor-element-584da0aa, .elementor-element-1b9fba56,
+	.elementor-element-64460193, .elementor-element-7ca72291, .elementor-element-3b343f75),
+body :is(.elementor-element-9a01a19, .elementor-element-364ee492, .elementor-element-7e1fa836,
+	.elementor-element-1227ba79, .elementor-element-5d6b24b1, .elementor-element-2f9df8e0,
+	.elementor-element-7efb5a55, .elementor-element-27f9f308, .elementor-element-d7a4e1c,
+	.elementor-element-61e2616f, .elementor-element-584da0aa, .elementor-element-1b9fba56,
+	.elementor-element-64460193, .elementor-element-7ca72291, .elementor-element-3b343f75) :is(p, div) {
+	line-height: 1.2 !important;
+	letter-spacing: -0.01em !important;
+}
+body :is(.elementor-element-169dcc4c, .elementor-element-455cd5c7),
+body :is(.elementor-element-169dcc4c, .elementor-element-455cd5c7) p {
+	line-height: 1.3 !important;
+}
+
+/* ===================== E. AWAKENED PATH (s19) ===================== */
+/* Prototype: Light Green "WhatsApp us" button, then the small two-line hint
+   "Inhale, Exhale / Unfold your fairytale" with a circle arrow below it. The roadmap
+   trigger (.si-roadmap-trigger) keeps working: it is the hint, not a filled button. */
+body .elementor-element-7da2cb3 .elementor-button {
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	min-height: 0 !important;
+	flex-direction: column;
+	gap: 0.9vw;
+}
+body .elementor-element-7da2cb3 .elementor-button-content-wrapper {
+	flex-direction: column;
+	align-items: center;
+	gap: 0.9vw;
+}
+body .elementor-element-7da2cb3 .elementor-button .elementor-button-text {
+	color: #FFFFFF !important;
+	font-size: 0.764vw;
+	line-height: 1.3;
+}
+body .elementor-element-7da2cb3 .elementor-button-content-wrapper::after {
+	content: "";
+	display: block;
+	width: 2.1vw;
+	height: 2.1vw;
+	min-width: 22px;
+	min-height: 22px;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	border-radius: 50%;
+	background: no-repeat center / 45% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M6 13l6 6 6-6'/></svg>");
+}
+body .elementor-element-2f6e537 .elementor-element-59c119da .elementor-button {
+	background-color: #6DE25B !important;
+	color: #0A3835 !important;
+}
+body .elementor-element-2f6e537 .elementor-element-59c119da .elementor-button .elementor-button-text {
+	color: #0A3835 !important;
+}
+body .elementor-element-3802b636,
+body .elementor-element-3802b636 p {
+	font-size: 0.764vw !important;
+	line-height: 1.3 !important;
+}
+@media (min-width: 768px) {
+	body .elementor-element.elementor-element-7da2cb3 {
+		margin-top: -3vw !important;
+	}
+}
+
+/* active carousel label ("Video Lessons", "Arrival", "Waterfalls"...): the theme forces
+   Dark Green on dark-controls; the prototype shows it white */
+body .si-figma-dark .si-carousel.dark-controls .indicator.active span {
+	color: #FFFFFF !important;
+}
+
+/* ===================== F. MOBILE ===================== */
+/* The 10/20 toggle is a fixed overlay at the top of the screen. On phones it is taller than
+   the headers of Course structure and YTT Calendar and covered their titles; push those
+   sections' content below it. */
+@media (max-width: 767px) {
+	body .elementor-element-5f9e03b5 > .elementor-element > .elementor-element:first-child {
+		padding-top: 19vw !important;
+	}
+	body .elementor-element-5e3f012 .elementor-element-7510f5c3 {
+		padding-top: 37vw !important;
+	}
+}
