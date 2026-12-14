@@ -496,6 +496,12 @@
 	background-color: var(--bgcolor-20days) !important;
 }
 
+/* Course structure comes from a shared template whose inner container has its
+   own light background; let the 20-day section colour show through. */
+.section-days-change.active.change-bg .elementor-element-a28dd68 {
+	background-color: transparent !important;
+}
+
 .section-days-change.active.change-text h2,
 .section-days-change.active.change-text p,
 .section-days-change.active.change-text :not(.no-change) > span {
