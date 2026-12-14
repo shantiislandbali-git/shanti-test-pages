@@ -26,6 +26,9 @@
 	   shows / hides as you scroll through the course range. */
 	const SHOW_AT = [3, 5, 8, 20, 21];
 	const HIDE_AT = [2, 6, 7, 9, 19, 22];
+	/* Sections with a Light Green background (Testimonials, YTT Calendar, Invitation in the
+	   Figma prototype): the toggle switches to dark labels there (see hybrid/figma-fixes.css). */
+	const LIGHT_AT = [19, 21, 22];
 	const SHOW_DELAY_MS = 1000;
 
 	function init() {
@@ -85,6 +88,7 @@
 		}
 
 		function updateSelectorVisibility(newSection) {
+			daysSelector.classList.toggle('on-light', LIGHT_AT.indexOf(newSection) !== -1);
 			if (SHOW_AT.indexOf(newSection) !== -1) {
 				setTimeout(function () {
 					daysSelector.classList.add('active');
