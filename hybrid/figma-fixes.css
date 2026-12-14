@@ -291,7 +291,7 @@ html:root {
 /* ===================== H. HERO "ONLINE AND OFFLINE" TAG ===================== */
 /* Owner 14.12: title says "Hybrid", plus a small glass tag above it. Uses the theme's .si-tag. */
 .si-hero .si-hero-eyebrow {
-	margin-bottom: 1.11vw;
+	margin-bottom: 1.11vw !important;
 }
 .si-hero .si-hero-eyebrow .si-tag {
 	display: inline-flex;
@@ -303,6 +303,8 @@ html:root {
 	letter-spacing: 0.02em;
 	color: #fff;
 	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(0, 0, 0, 0.22) !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 	-webkit-backdrop-filter: blur(12px);
 	backdrop-filter: blur(12px);
 }
@@ -313,7 +315,7 @@ html:root {
 		padding-top: 112px !important;
 	}
 	.si-hero .si-hero-eyebrow {
-		margin-bottom: 2.05vw;
+		margin-bottom: 2.05vw !important;
 	}
 	.si-hero .si-hero-eyebrow .si-tag {
 		font-size: 3.33vw;
