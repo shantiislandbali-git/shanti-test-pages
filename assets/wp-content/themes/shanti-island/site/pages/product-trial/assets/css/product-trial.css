@@ -1,0 +1,518 @@
+/**
+ * Product page bundle — page-specific styles (page 9609).
+ *
+ * Only what's unique to the product online page lives here; everything reusable is in
+ * the shared components (slider, carousel, navigation, card-stack, accordion,
+ * faq, slideshow, video-overlay) or in site-global.css / scroll-system.css.
+ *
+ * Sections:
+ *   - HERO            full-screen hero video + animated crop overlay
+ *   - POPUPS          the content popup + slider popup containers
+ *   - ROADMAP         the mandala roadmap reveal
+ *
+ * Behaviour: site/pages/product-online/assets/js/*.js.
+ *
+ */
+
+/* ==========  HERO  ========== */
+
+/* Hero poster frames.
+   ---------------------------------------------------------------------------
+   The two hero <video>s are ~790KB on mobile and are the page's LCP element
+   (WebPageTest, 20-Oct-2026: LCP 4,907ms, element = .crop-element, url =
+   Hero-VideoFg001m.mp4). Until that arrives the hero paints nothing, and the
+   hero copy is white, so the first seconds are a blank white screen.
+
+   These are frame 1 of each video, as WebP: 26-27KB on mobile against 790KB of
+   video, so the hero paints roughly 10x sooner. Because the still IS the
+   video's first frame, playback starts on the frame already on screen and the
+   handover is invisible.
+
+   WHY `background-image` AND NOT THE `poster` ATTRIBUTE
+   The `poster` attribute takes a single URL and no media query, but the mobile
+   and desktop heroes are DIFFERENT EDITS (1080x1920 portrait vs 1920x1080
+   landscape) — not one image at two sizes. A single poster would show the
+   desktop crop on mobile and then cut to different footage. A background-image
+   is media-query-switchable, so each breakpoint gets its own frame.
+
+   WHY ON THE <video> ITSELF AND NOT A SIBLING LAYER
+   `.si-hero-crop` scales from its bottom-right corner (cropWindow) while the
+   video inside counter-scales by the exact inverse (cropContent), so the
+   footage stays pinned while the revealed rectangle moves. A poster on any
+   other element would not carry that counter-scale and would visibly distort
+   through the 8s loop. Painted on the video element, it inherits that
+   element's transform exactly — including the mobile animation variants below.
+
+   Discovery: a background-image is only found once CSS parses, which is late
+   for an LCP candidate. `Assets::preload_lcp_image()` emits a media-scoped
+   <link rel="preload" as="image" fetchpriority="high"> for each, so the right
+   one starts downloading from <head>. The URLs there and here MUST match
+   exactly or the preload is wasted and the image downloads twice.
+   --------------------------------------------------------------------------- */
+.si-hero-video,
+.si-hero .si-hero-crop .crop-element {
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: cover;
+}
+
+.si-hero-video {
+	background-image: url('https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001.webp');
+}
+
+.si-hero .si-hero-crop .crop-element {
+	background-image: url('https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001.webp');
+}
+
+@media (max-width: 767px) {
+	.si-hero-video {
+		background-image: url('https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001m.webp');
+	}
+
+	.si-hero .si-hero-crop .crop-element {
+		background-image: url('https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001m.webp');
+	}
+}
+
+.si-hero-video {
+    display: block;
+	width: 100vw;
+	height: 100dvh;
+	z-index: 1;
+	object-fit: cover;
+}
+
+.si-hero-video img {
+    display: block;
+	width: 100vw;
+	height: 100%;
+	object-fit: cover;
+	z-index: 1;
+}
+
+/* Crop reveal.
+   A clipping window (.si-hero-crop) scales from its bottom-right corner while
+   the video inside counter-scales by the exact inverse, so the footage stays
+   pinned while the revealed rectangle grows and shrinks. Both sides animate
+   `transform` only, which the compositor handles on the GPU.
+   The keyframes carry the cubic-bezier(0.49, 0, 0.01, 1) easing baked into
+   their values, so the timing function here is `linear`. */
+.si-hero .si-hero-crop {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	transform-origin: 100% 100%;
+	animation: cropWindow 8s linear infinite;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.si-hero .si-hero-crop .crop-element {
+	display: block;
+	width: 100vw;
+	height: 100dvh;
+	object-fit: cover;
+	transform-origin: 100% 100%;
+	animation: cropContent 8s linear infinite;
+}
+
+.si-hero-crop img {
+    display: block;
+	width: 100vw;
+	height: 100%;
+	object-fit: cover;
+	z-index: 1;
+}
+
+@keyframes cropWindow {
+	0% { transform: scale(0.75280, 0.83950); }
+	0.78125% { transform: scale(0.75216, 0.83895); }
+	1.5625% { transform: scale(0.75001, 0.83712); }
+	2.34375% { transform: scale(0.74594, 0.83363); }
+	3.125% { transform: scale(0.73928, 0.82794); }
+	3.90625% { transform: scale(0.72901, 0.81916); }
+	4.6875% { transform: scale(0.71336, 0.80577); }
+	5.46875% { transform: scale(0.68905, 0.78499); }
+	6.25% { transform: scale(0.65015, 0.75172); }
+	7.03125% { transform: scale(0.59236, 0.70230); }
+	7.8125% { transform: scale(0.53265, 0.65125); }
+	8.59375% { transform: scale(0.48741, 0.61256); }
+	9.375% { transform: scale(0.45429, 0.58424); }
+	10.1562% { transform: scale(0.42903, 0.56265); }
+	10.9375% { transform: scale(0.40904, 0.54555); }
+	11.7188% { transform: scale(0.39278, 0.53164); }
+	12.5% { transform: scale(0.37930, 0.52012); }
+	13.2812% { transform: scale(0.36798, 0.51044); }
+	14.0625% { transform: scale(0.35840, 0.50225); }
+	14.8438% { transform: scale(0.35023, 0.49527); }
+	15.625% { transform: scale(0.34326, 0.48930); }
+	16.4062% { transform: scale(0.33730, 0.48421); }
+	17.1875% { transform: scale(0.33222, 0.47986); }
+	17.9688% { transform: scale(0.32790, 0.47616); }
+	18.75% { transform: scale(0.32425, 0.47305); }
+	19.5312% { transform: scale(0.32120, 0.47044); }
+	20.3125% { transform: scale(0.31870, 0.46830); }
+	21.0938% { transform: scale(0.31668, 0.46657); }
+	21.875% { transform: scale(0.31510, 0.46522); }
+	22.6562% { transform: scale(0.31392, 0.46422); }
+	23.4375% { transform: scale(0.31312, 0.46353); }
+	24.2188% { transform: scale(0.31265, 0.46313); }
+	25% { transform: scale(0.31250, 0.46300); }
+	50% { transform: scale(0.31250, 0.46300); }
+	50.7812% { transform: scale(0.31314, 0.46355); }
+	51.5625% { transform: scale(0.31529, 0.46538); }
+	52.3438% { transform: scale(0.31936, 0.46887); }
+	53.125% { transform: scale(0.32602, 0.47456); }
+	53.9062% { transform: scale(0.33629, 0.48334); }
+	54.6875% { transform: scale(0.35194, 0.49673); }
+	55.4688% { transform: scale(0.37625, 0.51751); }
+	56.25% { transform: scale(0.41515, 0.55078); }
+	57.0312% { transform: scale(0.47294, 0.60020); }
+	57.8125% { transform: scale(0.53265, 0.65125); }
+	58.5938% { transform: scale(0.57789, 0.68994); }
+	59.375% { transform: scale(0.61101, 0.71826); }
+	60.1562% { transform: scale(0.63627, 0.73985); }
+	60.9375% { transform: scale(0.65626, 0.75695); }
+	61.7188% { transform: scale(0.67252, 0.77086); }
+	62.5% { transform: scale(0.68600, 0.78238); }
+	63.2812% { transform: scale(0.69732, 0.79206); }
+	64.0625% { transform: scale(0.70690, 0.80025); }
+	64.8438% { transform: scale(0.71507, 0.80723); }
+	65.625% { transform: scale(0.72204, 0.81320); }
+	66.4062% { transform: scale(0.72800, 0.81829); }
+	67.1875% { transform: scale(0.73308, 0.82264); }
+	67.9688% { transform: scale(0.73740, 0.82634); }
+	68.75% { transform: scale(0.74105, 0.82945); }
+	69.5312% { transform: scale(0.74410, 0.83206); }
+	70.3125% { transform: scale(0.74660, 0.83420); }
+	71.0938% { transform: scale(0.74862, 0.83593); }
+	71.875% { transform: scale(0.75020, 0.83728); }
+	72.6562% { transform: scale(0.75138, 0.83828); }
+	73.4375% { transform: scale(0.75218, 0.83897); }
+	74.2188% { transform: scale(0.75265, 0.83937); }
+	75% { transform: scale(0.75280, 0.83950); }
+	100% { transform: scale(0.75280, 0.83950); }
+}
+
+@keyframes cropContent {
+	0% { transform: scale(1.32837, 1.19119); }
+	0.78125% { transform: scale(1.32951, 1.19197); }
+	1.5625% { transform: scale(1.33331, 1.19458); }
+	2.34375% { transform: scale(1.34059, 1.19957); }
+	3.125% { transform: scale(1.35267, 1.20782); }
+	3.90625% { transform: scale(1.37172, 1.22077); }
+	4.6875% { transform: scale(1.40183, 1.24105); }
+	5.46875% { transform: scale(1.45127, 1.27391); }
+	6.25% { transform: scale(1.53811, 1.33028); }
+	7.03125% { transform: scale(1.68817, 1.42388); }
+	7.8125% { transform: scale(1.87741, 1.53551); }
+	8.59375% { transform: scale(2.05167, 1.63248); }
+	9.375% { transform: scale(2.20124, 1.71161); }
+	10.1562% { transform: scale(2.33082, 1.77731); }
+	10.9375% { transform: scale(2.44475, 1.83301); }
+	11.7188% { transform: scale(2.54598, 1.88096); }
+	12.5% { transform: scale(2.63644, 1.92263); }
+	13.2812% { transform: scale(2.71751, 1.95908); }
+	14.0625% { transform: scale(2.79019, 1.99105); }
+	14.8438% { transform: scale(2.85523, 2.01911); }
+	15.625% { transform: scale(2.91323, 2.04372); }
+	16.4062% { transform: scale(2.96471, 2.06523); }
+	17.1875% { transform: scale(3.01009, 2.08394); }
+	17.9688% { transform: scale(3.04975, 2.10011); }
+	18.75% { transform: scale(3.08404, 2.11395); }
+	19.5312% { transform: scale(3.11328, 2.12566); }
+	20.3125% { transform: scale(3.13777, 2.13539); }
+	21.0938% { transform: scale(3.15780, 2.14330); }
+	21.875% { transform: scale(3.17362, 2.14952); }
+	22.6562% { transform: scale(3.18551, 2.15417); }
+	23.4375% { transform: scale(3.19371, 2.15738); }
+	24.2188% { transform: scale(3.19847, 2.15923); }
+	25% { transform: scale(3.20000, 2.15983); }
+	50% { transform: scale(3.20000, 2.15983); }
+	50.7812% { transform: scale(3.19344, 2.15727); }
+	51.5625% { transform: scale(3.17172, 2.14877); }
+	52.3438% { transform: scale(3.13124, 2.13280); }
+	53.125% { transform: scale(3.06730, 2.10721); }
+	53.9062% { transform: scale(2.97363, 2.06893); }
+	54.6875% { transform: scale(2.84136, 2.01317); }
+	55.4688% { transform: scale(2.65780, 1.93232); }
+	56.25% { transform: scale(2.40876, 1.81562); }
+	57.0312% { transform: scale(2.11441, 1.66612); }
+	57.8125% { transform: scale(1.87741, 1.53551); }
+	58.5938% { transform: scale(1.73043, 1.44941); }
+	59.375% { transform: scale(1.63663, 1.39226); }
+	60.1562% { transform: scale(1.57167, 1.35162); }
+	60.9375% { transform: scale(1.52378, 1.32109); }
+	61.7188% { transform: scale(1.48694, 1.29726); }
+	62.5% { transform: scale(1.45772, 1.27815); }
+	63.2812% { transform: scale(1.43407, 1.26254); }
+	64.0625% { transform: scale(1.41462, 1.24961); }
+	64.8438% { transform: scale(1.39847, 1.23880); }
+	65.625% { transform: scale(1.38497, 1.22972); }
+	66.4062% { transform: scale(1.37363, 1.22206); }
+	67.1875% { transform: scale(1.36410, 1.21560); }
+	67.9688% { transform: scale(1.35611, 1.21016); }
+	68.75% { transform: scale(1.34944, 1.20561); }
+	69.5312% { transform: scale(1.34391, 1.20184); }
+	70.3125% { transform: scale(1.33940, 1.19875); }
+	71.0938% { transform: scale(1.33578, 1.19627); }
+	71.875% { transform: scale(1.33297, 1.19434); }
+	72.6562% { transform: scale(1.33089, 1.19291); }
+	73.4375% { transform: scale(1.32946, 1.19193); }
+	74.2188% { transform: scale(1.32864, 1.19137); }
+	75% { transform: scale(1.32837, 1.19119); }
+	100% { transform: scale(1.32837, 1.19119); }
+}
+
+@media (max-width: 767px) {
+	.si-hero .si-hero-crop {
+		animation-name: cropWindowMobile;
+	}
+
+	.si-hero .si-hero-crop .crop-element {
+		animation-name: cropContentMobile;
+	}
+}
+
+@keyframes cropWindowMobile {
+	0% { transform: scale(1.00000, 0.89000); }
+	0.78125% { transform: scale(1.00000, 0.88926); }
+	1.5625% { transform: scale(1.00000, 0.88677); }
+	2.34375% { transform: scale(1.00000, 0.88205); }
+	3.125% { transform: scale(1.00000, 0.87434); }
+	3.90625% { transform: scale(1.00000, 0.86244); }
+	4.6875% { transform: scale(1.00000, 0.84431); }
+	5.46875% { transform: scale(1.00000, 0.81616); }
+	6.25% { transform: scale(1.00000, 0.77110); }
+	7.03125% { transform: scale(1.00000, 0.70416); }
+	7.8125% { transform: scale(1.00000, 0.63500); }
+	8.59375% { transform: scale(1.00000, 0.58260); }
+	9.375% { transform: scale(1.00000, 0.54423); }
+	10.1562% { transform: scale(1.00000, 0.51498); }
+	10.9375% { transform: scale(1.00000, 0.49182); }
+	11.7188% { transform: scale(1.00000, 0.47298); }
+	12.5% { transform: scale(1.00000, 0.45737); }
+	13.2812% { transform: scale(1.00000, 0.44427); }
+	14.0625% { transform: scale(1.00000, 0.43316); }
+	14.8438% { transform: scale(1.00000, 0.42371); }
+	15.625% { transform: scale(1.00000, 0.41563); }
+	16.4062% { transform: scale(1.00000, 0.40873); }
+	17.1875% { transform: scale(1.00000, 0.40284); }
+	17.9688% { transform: scale(1.00000, 0.39783); }
+	18.75% { transform: scale(1.00000, 0.39361); }
+	19.5312% { transform: scale(1.00000, 0.39008); }
+	20.3125% { transform: scale(1.00000, 0.38718); }
+	21.0938% { transform: scale(1.00000, 0.38484); }
+	21.875% { transform: scale(1.00000, 0.38301); }
+	22.6562% { transform: scale(1.00000, 0.38165); }
+	23.4375% { transform: scale(1.00000, 0.38071); }
+	24.2188% { transform: scale(1.00000, 0.38017); }
+	25% { transform: scale(1.00000, 0.38000); }
+	50% { transform: scale(1.00000, 0.38000); }
+	50.7812% { transform: scale(1.00000, 0.38074); }
+	51.5625% { transform: scale(1.00000, 0.38323); }
+	52.3438% { transform: scale(1.00000, 0.38795); }
+	53.125% { transform: scale(1.00000, 0.39566); }
+	53.9062% { transform: scale(1.00000, 0.40756); }
+	54.6875% { transform: scale(1.00000, 0.42569); }
+	55.4688% { transform: scale(1.00000, 0.45384); }
+	56.25% { transform: scale(1.00000, 0.49890); }
+	57.0312% { transform: scale(1.00000, 0.56584); }
+	57.8125% { transform: scale(1.00000, 0.63500); }
+	58.5938% { transform: scale(1.00000, 0.68740); }
+	59.375% { transform: scale(1.00000, 0.72577); }
+	60.1562% { transform: scale(1.00000, 0.75502); }
+	60.9375% { transform: scale(1.00000, 0.77818); }
+	61.7188% { transform: scale(1.00000, 0.79702); }
+	62.5% { transform: scale(1.00000, 0.81263); }
+	63.2812% { transform: scale(1.00000, 0.82573); }
+	64.0625% { transform: scale(1.00000, 0.83684); }
+	64.8438% { transform: scale(1.00000, 0.84629); }
+	65.625% { transform: scale(1.00000, 0.85437); }
+	66.4062% { transform: scale(1.00000, 0.86127); }
+	67.1875% { transform: scale(1.00000, 0.86716); }
+	67.9688% { transform: scale(1.00000, 0.87217); }
+	68.75% { transform: scale(1.00000, 0.87639); }
+	69.5312% { transform: scale(1.00000, 0.87992); }
+	70.3125% { transform: scale(1.00000, 0.88282); }
+	71.0938% { transform: scale(1.00000, 0.88516); }
+	71.875% { transform: scale(1.00000, 0.88699); }
+	72.6562% { transform: scale(1.00000, 0.88835); }
+	73.4375% { transform: scale(1.00000, 0.88929); }
+	74.2188% { transform: scale(1.00000, 0.88983); }
+	75% { transform: scale(1.00000, 0.89000); }
+	100% { transform: scale(1.00000, 0.89000); }
+}
+
+@keyframes cropContentMobile {
+	0% { transform: scale(1.00000, 1.12360); }
+	0.78125% { transform: scale(1.00000, 1.12454); }
+	1.5625% { transform: scale(1.00000, 1.12768); }
+	2.34375% { transform: scale(1.00000, 1.13372); }
+	3.125% { transform: scale(1.00000, 1.14372); }
+	3.90625% { transform: scale(1.00000, 1.15950); }
+	4.6875% { transform: scale(1.00000, 1.18440); }
+	5.46875% { transform: scale(1.00000, 1.22525); }
+	6.25% { transform: scale(1.00000, 1.29685); }
+	7.03125% { transform: scale(1.00000, 1.42014); }
+	7.8125% { transform: scale(1.00000, 1.57480); }
+	8.59375% { transform: scale(1.00000, 1.71646); }
+	9.375% { transform: scale(1.00000, 1.83744); }
+	10.1562% { transform: scale(1.00000, 1.94182); }
+	10.9375% { transform: scale(1.00000, 2.03326); }
+	11.7188% { transform: scale(1.00000, 2.11423); }
+	12.5% { transform: scale(1.00000, 2.18640); }
+	13.2812% { transform: scale(1.00000, 2.25090); }
+	14.0625% { transform: scale(1.00000, 2.30859); }
+	14.8438% { transform: scale(1.00000, 2.36011); }
+	15.625% { transform: scale(1.00000, 2.40598); }
+	16.4062% { transform: scale(1.00000, 2.44662); }
+	17.1875% { transform: scale(1.00000, 2.48239); }
+	17.9688% { transform: scale(1.00000, 2.51362); }
+	18.75% { transform: scale(1.00000, 2.54059); }
+	19.5312% { transform: scale(1.00000, 2.56356); }
+	20.3125% { transform: scale(1.00000, 2.58279); }
+	21.0938% { transform: scale(1.00000, 2.59850); }
+	21.875% { transform: scale(1.00000, 2.61091); }
+	22.6562% { transform: scale(1.00000, 2.62023); }
+	23.4375% { transform: scale(1.00000, 2.62665); }
+	24.2188% { transform: scale(1.00000, 2.63038); }
+	25% { transform: scale(1.00000, 2.63158); }
+	50% { transform: scale(1.00000, 2.63158); }
+	50.7812% { transform: scale(1.00000, 2.62644); }
+	51.5625% { transform: scale(1.00000, 2.60942); }
+	52.3438% { transform: scale(1.00000, 2.57766); }
+	53.125% { transform: scale(1.00000, 2.52743); }
+	53.9062% { transform: scale(1.00000, 2.45365); }
+	54.6875% { transform: scale(1.00000, 2.34914); }
+	55.4688% { transform: scale(1.00000, 2.20341); }
+	56.25% { transform: scale(1.00000, 2.00440); }
+	57.0312% { transform: scale(1.00000, 1.76728); }
+	57.8125% { transform: scale(1.00000, 1.57480); }
+	58.5938% { transform: scale(1.00000, 1.45475); }
+	59.375% { transform: scale(1.00000, 1.37786); }
+	60.1562% { transform: scale(1.00000, 1.32447); }
+	60.9375% { transform: scale(1.00000, 1.28505); }
+	61.7188% { transform: scale(1.00000, 1.25468); }
+	62.5% { transform: scale(1.00000, 1.23058); }
+	63.2812% { transform: scale(1.00000, 1.21104); }
+	64.0625% { transform: scale(1.00000, 1.19498); }
+	64.8438% { transform: scale(1.00000, 1.18163); }
+	65.625% { transform: scale(1.00000, 1.17045); }
+	66.4062% { transform: scale(1.00000, 1.16107); }
+	67.1875% { transform: scale(1.00000, 1.15319); }
+	67.9688% { transform: scale(1.00000, 1.14657); }
+	68.75% { transform: scale(1.00000, 1.14104); }
+	69.5312% { transform: scale(1.00000, 1.13647); }
+	70.3125% { transform: scale(1.00000, 1.13273); }
+	71.0938% { transform: scale(1.00000, 1.12974); }
+	71.875% { transform: scale(1.00000, 1.12741); }
+	72.6562% { transform: scale(1.00000, 1.12568); }
+	73.4375% { transform: scale(1.00000, 1.12450); }
+	74.2188% { transform: scale(1.00000, 1.12381); }
+	75% { transform: scale(1.00000, 1.12360); }
+	100% { transform: scale(1.00000, 1.12360); }
+}
+
+/* ==========  POPUPS  ==========
+   The content popup and the slider popup. (The `.video-overlay` lightbox that
+   shares this fixed-overlay pattern lives in the video-overlay component.) */
+.si-popup-container,
+.si-slider-popup-container {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100dvh;
+	overflow: auto;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 9999;
+	transition: opacity 600ms cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.si-popup-container.active,
+.si-slider-popup-container.active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.si-popup-container::-webkit-scrollbar {
+	display: none;
+}
+
+.si-popup-container {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* Inside the popup, cap each slide so it sits centered with margin around it
+   rather than running edge-to-edge. Keyed on `.slide` (the slider's canonical
+   structural class — see scroll-system/slider.js) so it works regardless of
+   each slide's inner markup. The `max-height: none` releases the in-page
+   `.si-image-frame--booking` cap (45.92vh) — that cap is correct on the page
+   but blocks the popup's larger height when the same element is reparented in. */
+.si-slider-popup-container .si-slider .slide {
+	width: 87.5vw;
+	height: 87.65dvh;
+	max-height: none;
+}
+
+.si-popup-container .close-button,
+.si-slider-popup-container .slider-popup-trigger {
+	transform: rotate(45deg);
+	transition: transform 400ms cubic-bezier(0.49, 0, 0.01, 1);
+	cursor: pointer;
+}
+
+.si-slider .slider-popup-trigger {
+	cursor: pointer;
+}
+
+.si-popup-container .close-button:hover {
+	transform: rotate(45deg) scale(0.8);
+}
+
+.si-popup-container .content {
+	display: none;
+}
+
+.si-popup-container .content.active {
+	display: inline-flex;
+}
+
+.si-course-description .blur-image-container {
+    max-height: 29.63dvh;
+}
+
+.si-carousel .video-container div {
+    height: 100%;
+}
+
+.si-checkout-price {
+    font-size: 2.5vw; 
+    font-weight: bold
+}
+
+/* ==========  PRODUCT SLIDER  ========== */
+@media (max-width:767px){
+    .si-slider.product-slider .slider-interface {
+        position: relative;
+    }
+    .si-checkout-price {
+        font-size: 9.6vw; 
+        font-weight: bold
+    }
+}
+
+@media (max-height:710px) {
+    .si-carousel.carousel-panoramic {
+        gap: 4.44vh;
+    }
+    .si-carousel.carousel-panoramic h2 {
+        font-size: 8vw;
+    }
+    .si-carousel.carousel-panoramic .carousel-frame p {
+        font-size: 4.4vw;
+        line-height: 1.3;
+    }
+}
