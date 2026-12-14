@@ -1,0 +1,40 @@
+<svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_2117_1275" fill="white">
+<path d="M20 2C20.55 2 21 2.45 21 3V20C21 20.55 20.55 21 20 21H2C1.45 21 1 20.55 1 20V3C1 2.45 1.45 2 2 2H20ZM20 1H2C0.9 1 0 1.9 0 3V20C0 21.1 0.9 22 2 22H20C21.1 22 22 21.1 22 20V3C22 1.9 21.1 1 20 1Z"/>
+</mask>
+<path d="M20 2V3H21H22C22 1.89772 21.1023 1 20 1V2ZM21 3H20V20H21H22V3H21ZM21 20H20V21V22C21.1023 22 22 21.1023 22 20H21ZM20 21V20H2V21V22H20V21ZM2 21V20H1H0C0 21.1023 0.897715 22 2 22V21ZM1 20H2V3H1H0V20H1ZM1 3H2V2V1C0.897715 1 0 1.89772 0 3H1ZM2 2V3H20V2V1H2V2ZM20 1V0H2V1V2H20V1ZM2 1V0C0.347715 0 -1 1.34772 -1 3H0H1C1 2.45228 1.45228 2 2 2V1ZM0 3H-1V20H0H1V3H0ZM0 20H-1C-1 21.6523 0.347715 23 2 23V22V21C1.45228 21 1 20.5477 1 20H0ZM2 22V23H20V22V21H2V22ZM20 22V23C21.6523 23 23 21.6523 23 20H22H21C21 20.5477 20.5477 21 20 21V22ZM22 20H23V3H22H21V20H22ZM22 3H23C23 1.34772 21.6523 0 20 0V1V2C20.5477 2 21 2.45228 21 3H22Z" fill="currentColor" mask="url(#path-1-inside-1_2117_1275)"/>
+<path d="M1 6.5H21" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M3.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M18.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M13.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M8.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M6 9H4V11H6V9Z" fill="currentColor"/>
+<path d="M10 9H8V11H10V9Z" fill="currentColor"/>
+<path d="M14 9H12V11H14V9Z" fill="currentColor"/>
+<path d="M18 9H16V11H18V9Z" fill="currentColor"/>
+<path d="M6 13H4V15H6V13Z" fill="currentColor"/>
+<path d="M10 13H8V15H10V13Z" fill="currentColor"/>
+<path d="M14 13H12V15H14V13Z" fill="currentColor"/>
+<path d="M18 13H16V15H18V13Z" fill="currentColor"/>
+<path d="M6 17H4V19H6V17Z" fill="currentColor"/>
+<path d="M10 17H8V19H10V17Z" fill="currentColor"/>
+<path d="M14 17H12V19H14V17Z" fill="currentColor"/>
+<path d="M18 17H16V19H18V17Z" fill="currentColor"/>
+<path d="M1 6.5H21" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M3.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M18.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M13.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M8.5 0V4" stroke="currentColor" stroke-miterlimit="10"/>
+<path d="M6 9H4V11H6V9Z" fill="currentColor"/>
+<path d="M10 9H8V11H10V9Z" fill="currentColor"/>
+<path d="M14 9H12V11H14V9Z" fill="currentColor"/>
+<path d="M18 9H16V11H18V9Z" fill="currentColor"/>
+<path d="M6 13H4V15H6V13Z" fill="currentColor"/>
+<path d="M10 13H8V15H10V13Z" fill="currentColor"/>
+<path d="M14 13H12V15H14V13Z" fill="currentColor"/>
+<path d="M18 13H16V15H18V13Z" fill="currentColor"/>
+<path d="M6 17H4V19H6V17Z" fill="currentColor"/>
+<path d="M10 17H8V19H10V17Z" fill="currentColor"/>
+<path d="M14 17H12V19H14V17Z" fill="currentColor"/>
+<path d="M18 17H16V19H18V17Z" fill="currentColor"/>
+</svg>
