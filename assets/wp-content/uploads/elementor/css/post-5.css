@@ -1,0 +1,70 @@
+.elementor-kit-5{--e-global-color-primary:#000000;--e-global-color-secondary:#FFFFFF;--e-global-color-text:#000000;--e-global-color-accent:#000000;--e-global-color-3f3e21f:#0A3835;--e-global-color-c9fa14f:#1A8A3B;--e-global-color-64197d2:#6DE25B;--e-global-color-af37940:#ECD9B9;--e-global-color-7066c17:#5C4E45;--e-global-color-34e275d:#FFDF65;--e-global-color-c364210:#76D8FF;--e-global-color-672c992:#FF9FF2;--e-global-color-d2878a3:#000F07;--e-global-color-b49e96b:#FFFFFF;--e-global-color-d5f3074:#FFFFFF4D;--e-global-color-84235dc:#FFFFFF1A;--e-global-color-28caacf:#0A38354D;--e-global-color-0bcf014:#0A38351A;--e-global-typography-primary-font-family:"Ginto Nord";--e-global-typography-primary-font-weight:normal;--e-global-typography-primary-line-height:1em;--e-global-typography-primary-letter-spacing:-0.02em;--e-global-typography-secondary-font-family:"Oracle Cyrillic";--e-global-typography-secondary-font-weight:bold;--e-global-typography-secondary-line-height:1.1em;--e-global-typography-secondary-letter-spacing:-0.01em;--e-global-typography-text-font-family:"Oracle Cyrillic";--e-global-typography-text-font-weight:400;--e-global-typography-text-line-height:1.3em;--e-global-typography-text-letter-spacing:0em;--e-global-typography-accent-font-family:"Ginto Nord";--e-global-typography-accent-font-weight:bold;color:var( --e-global-color-primary );font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );}.elementor-kit-5 button,.elementor-kit-5 input[type="button"],.elementor-kit-5 input[type="submit"],.elementor-kit-5 .elementor-button{background-color:var( --e-global-color-3f3e21f );font-family:var( --e-global-typography-text-font-family ), Sans-serif;font-weight:var( --e-global-typography-text-font-weight );line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );color:var( --e-global-color-64197d2 );border-radius:7px 7px 7px 7px;padding:15px 20px 15px 20px;}.elementor-kit-5 e-page-transition{background-color:#FFBC7D;}.elementor-kit-5 h1{color:var( --e-global-color-primary );font-family:var( --e-global-typography-primary-font-family ), Sans-serif;font-weight:var( --e-global-typography-primary-font-weight );line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h2{color:var( --e-global-color-primary );font-family:var( --e-global-typography-primary-font-family ), Sans-serif;font-weight:var( --e-global-typography-primary-font-weight );line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h3{color:var( --e-global-color-primary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h4{color:var( --e-global-color-primary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h5{color:var( --e-global-color-primary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h6{color:var( --e-global-color-primary );font-family:var( --e-global-typography-secondary-font-family ), Sans-serif;font-weight:var( --e-global-typography-secondary-font-weight );line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-section.elementor-section-boxed > .elementor-container{max-width:100%;}.e-con{--container-max-width:100%;--container-default-padding-top:0px;--container-default-padding-right:0px;--container-default-padding-bottom:0px;--container-default-padding-left:0px;}.elementor-widget:not(:last-child){--kit-widget-spacing:0px;}.elementor-element{--widgets-spacing:0px 0px;--widgets-spacing-row:0px;--widgets-spacing-column:0px;}{}h1.entry-title{display:var(--page-title-display);}@media(max-width:1024px){.elementor-kit-5{line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );}.elementor-kit-5 h1{line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h2{line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h3{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h4{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h5{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h6{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 button,.elementor-kit-5 input[type="button"],.elementor-kit-5 input[type="submit"],.elementor-kit-5 .elementor-button{line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1024px;}.e-con{--container-max-width:1024px;}}@media(max-width:767px){.elementor-kit-5{line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );}.elementor-kit-5 h1{line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h2{line-height:var( --e-global-typography-primary-line-height );letter-spacing:var( --e-global-typography-primary-letter-spacing );}.elementor-kit-5 h3{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h4{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h5{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 h6{line-height:var( --e-global-typography-secondary-line-height );letter-spacing:var( --e-global-typography-secondary-letter-spacing );}.elementor-kit-5 button,.elementor-kit-5 input[type="button"],.elementor-kit-5 input[type="submit"],.elementor-kit-5 .elementor-button{line-height:var( --e-global-typography-text-line-height );letter-spacing:var( --e-global-typography-text-letter-spacing );}.elementor-section.elementor-section-boxed > .elementor-container{max-width:767px;}.e-con{--container-max-width:767px;}}/* Start custom CSS *//* Free the document scroll in the editor */
+html:has(body.elementor-editor-active) {
+  overflow-x: clip;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+body.elementor-editor-active {
+  overflow-x: clip;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+/* Unstack the fullpage container + sections */
+body.elementor-editor-active .main {
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+body.elementor-editor-active .section.si-offscreen {
+  content-visibility: visible !important;
+}
+body.elementor-editor-active .overflow,
+body.elementor-editor-active .scrollable {
+  overflow-x: clip;
+  overflow-y: visible !important;
+  height: auto !important;
+}
+
+/* And make the section itself grow to its content instead of locking to 100vh */
+body.elementor-editor-active .section {
+  position: static !important;
+  height: auto !important;
+  min-height: 100vh;        /* still looks full-height, but can grow taller */
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  touch-action: auto !important;
+}
+/*body.elementor-editor-active .section {*/
+/*  position: static !important;*/
+/*  height: auto !important;*/
+/*  min-height: 100vh;*/
+/*  transform: none !important;*/
+/*  content-visibility: visible !important;*/
+/*}*//* End custom CSS */
+/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Ginto Nord';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('https://shantiisland.com/wp-content/uploads/2025/11/ABCGintoNord-Medium.woff2') format('woff2');
+}
+/* End Custom Fonts CSS */
+/* Start Custom Fonts CSS */@font-face {
+	font-family: 'Oracle Cyrillic';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('https://shantiisland.com/wp-content/uploads/2025/11/ABCOracleCyrillic-Book.woff2') format('woff2');
+}
+@font-face {
+	font-family: 'Oracle Cyrillic';
+	font-style: normal;
+	font-weight: bold;
+	font-display: auto;
+	src: url('https://shantiisland.com/wp-content/uploads/2025/11/ABCOracleCyrillic-Medium.woff2') format('woff2');
+}
+/* End Custom Fonts CSS */

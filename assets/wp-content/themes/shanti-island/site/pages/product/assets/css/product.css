@@ -1,0 +1,1684 @@
+/**
+ * Product page bundle — page-specific styles (page 9609).
+ *
+ * Only what's unique to the product page lives here; everything reusable is in
+ * the shared components (slider, carousel, navigation, card-stack, accordion,
+ * faq, slideshow, video-overlay) or in site-global.css / scroll-system.css.
+ *
+ * Sections:
+ *   - HERO            full-screen hero video + animated crop overlay
+ *   - DAYS SELECTOR   the 10 ↔ 20 day toggle and its day-themed section overrides
+ *   - POPUPS          the content popup + slider popup containers
+ *   - ROADMAP         the mandala roadmap reveal
+ *   - ROADMAP STEPS   the roadmap template content, step by step (template 8678)
+ *
+ * Behaviour: site/pages/product/assets/js/*.js.
+ *
+ * NOTE: blur-image section sizings (`.si-courses`, `.s4`–`.s6`, `.s21`) are
+ * intentionally NOT here yet — deferred to the blur-modifier batch, where they
+ * become decoupled `.blur-image-container--*` modifiers rather than section
+ * selectors.
+ */
+
+/* ==========  HERO  ========== */
+.si-hero-video {
+	width: 100vw;
+	height: 100dvh;
+	object-fit: cover;
+	z-index: 1;
+}
+
+/* Crop reveal.
+   A clipping window (.si-hero-crop) scales from its bottom-right corner while
+   the video inside counter-scales by the exact inverse, so the footage stays
+   pinned while the revealed rectangle grows and shrinks. Both sides animate
+   `transform` only, which the compositor handles on the GPU.
+   The keyframes carry the cubic-bezier(0.49, 0, 0.01, 1) easing baked into
+   their values, so the timing function here is `linear`. */
+.si-hero .si-hero-crop {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	transform-origin: 100% 100%;
+	animation: cropWindow 8s linear infinite;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.si-hero .si-hero-crop .crop-element {
+	display: block;
+	width: 100vw;
+	height: 100dvh;
+	object-fit: cover;
+	transform-origin: 100% 100%;
+	animation: cropContent 8s linear infinite;
+}
+
+@keyframes cropWindow {
+	0% { transform: scale(0.75280, 0.83950); }
+	0.78125% { transform: scale(0.75216, 0.83895); }
+	1.5625% { transform: scale(0.75001, 0.83712); }
+	2.34375% { transform: scale(0.74594, 0.83363); }
+	3.125% { transform: scale(0.73928, 0.82794); }
+	3.90625% { transform: scale(0.72901, 0.81916); }
+	4.6875% { transform: scale(0.71336, 0.80577); }
+	5.46875% { transform: scale(0.68905, 0.78499); }
+	6.25% { transform: scale(0.65015, 0.75172); }
+	7.03125% { transform: scale(0.59236, 0.70230); }
+	7.8125% { transform: scale(0.53265, 0.65125); }
+	8.59375% { transform: scale(0.48741, 0.61256); }
+	9.375% { transform: scale(0.45429, 0.58424); }
+	10.1562% { transform: scale(0.42903, 0.56265); }
+	10.9375% { transform: scale(0.40904, 0.54555); }
+	11.7188% { transform: scale(0.39278, 0.53164); }
+	12.5% { transform: scale(0.37930, 0.52012); }
+	13.2812% { transform: scale(0.36798, 0.51044); }
+	14.0625% { transform: scale(0.35840, 0.50225); }
+	14.8438% { transform: scale(0.35023, 0.49527); }
+	15.625% { transform: scale(0.34326, 0.48930); }
+	16.4062% { transform: scale(0.33730, 0.48421); }
+	17.1875% { transform: scale(0.33222, 0.47986); }
+	17.9688% { transform: scale(0.32790, 0.47616); }
+	18.75% { transform: scale(0.32425, 0.47305); }
+	19.5312% { transform: scale(0.32120, 0.47044); }
+	20.3125% { transform: scale(0.31870, 0.46830); }
+	21.0938% { transform: scale(0.31668, 0.46657); }
+	21.875% { transform: scale(0.31510, 0.46522); }
+	22.6562% { transform: scale(0.31392, 0.46422); }
+	23.4375% { transform: scale(0.31312, 0.46353); }
+	24.2188% { transform: scale(0.31265, 0.46313); }
+	25% { transform: scale(0.31250, 0.46300); }
+	50% { transform: scale(0.31250, 0.46300); }
+	50.7812% { transform: scale(0.31314, 0.46355); }
+	51.5625% { transform: scale(0.31529, 0.46538); }
+	52.3438% { transform: scale(0.31936, 0.46887); }
+	53.125% { transform: scale(0.32602, 0.47456); }
+	53.9062% { transform: scale(0.33629, 0.48334); }
+	54.6875% { transform: scale(0.35194, 0.49673); }
+	55.4688% { transform: scale(0.37625, 0.51751); }
+	56.25% { transform: scale(0.41515, 0.55078); }
+	57.0312% { transform: scale(0.47294, 0.60020); }
+	57.8125% { transform: scale(0.53265, 0.65125); }
+	58.5938% { transform: scale(0.57789, 0.68994); }
+	59.375% { transform: scale(0.61101, 0.71826); }
+	60.1562% { transform: scale(0.63627, 0.73985); }
+	60.9375% { transform: scale(0.65626, 0.75695); }
+	61.7188% { transform: scale(0.67252, 0.77086); }
+	62.5% { transform: scale(0.68600, 0.78238); }
+	63.2812% { transform: scale(0.69732, 0.79206); }
+	64.0625% { transform: scale(0.70690, 0.80025); }
+	64.8438% { transform: scale(0.71507, 0.80723); }
+	65.625% { transform: scale(0.72204, 0.81320); }
+	66.4062% { transform: scale(0.72800, 0.81829); }
+	67.1875% { transform: scale(0.73308, 0.82264); }
+	67.9688% { transform: scale(0.73740, 0.82634); }
+	68.75% { transform: scale(0.74105, 0.82945); }
+	69.5312% { transform: scale(0.74410, 0.83206); }
+	70.3125% { transform: scale(0.74660, 0.83420); }
+	71.0938% { transform: scale(0.74862, 0.83593); }
+	71.875% { transform: scale(0.75020, 0.83728); }
+	72.6562% { transform: scale(0.75138, 0.83828); }
+	73.4375% { transform: scale(0.75218, 0.83897); }
+	74.2188% { transform: scale(0.75265, 0.83937); }
+	75% { transform: scale(0.75280, 0.83950); }
+	100% { transform: scale(0.75280, 0.83950); }
+}
+
+@keyframes cropContent {
+	0% { transform: scale(1.32837, 1.19119); }
+	0.78125% { transform: scale(1.32951, 1.19197); }
+	1.5625% { transform: scale(1.33331, 1.19458); }
+	2.34375% { transform: scale(1.34059, 1.19957); }
+	3.125% { transform: scale(1.35267, 1.20782); }
+	3.90625% { transform: scale(1.37172, 1.22077); }
+	4.6875% { transform: scale(1.40183, 1.24105); }
+	5.46875% { transform: scale(1.45127, 1.27391); }
+	6.25% { transform: scale(1.53811, 1.33028); }
+	7.03125% { transform: scale(1.68817, 1.42388); }
+	7.8125% { transform: scale(1.87741, 1.53551); }
+	8.59375% { transform: scale(2.05167, 1.63248); }
+	9.375% { transform: scale(2.20124, 1.71161); }
+	10.1562% { transform: scale(2.33082, 1.77731); }
+	10.9375% { transform: scale(2.44475, 1.83301); }
+	11.7188% { transform: scale(2.54598, 1.88096); }
+	12.5% { transform: scale(2.63644, 1.92263); }
+	13.2812% { transform: scale(2.71751, 1.95908); }
+	14.0625% { transform: scale(2.79019, 1.99105); }
+	14.8438% { transform: scale(2.85523, 2.01911); }
+	15.625% { transform: scale(2.91323, 2.04372); }
+	16.4062% { transform: scale(2.96471, 2.06523); }
+	17.1875% { transform: scale(3.01009, 2.08394); }
+	17.9688% { transform: scale(3.04975, 2.10011); }
+	18.75% { transform: scale(3.08404, 2.11395); }
+	19.5312% { transform: scale(3.11328, 2.12566); }
+	20.3125% { transform: scale(3.13777, 2.13539); }
+	21.0938% { transform: scale(3.15780, 2.14330); }
+	21.875% { transform: scale(3.17362, 2.14952); }
+	22.6562% { transform: scale(3.18551, 2.15417); }
+	23.4375% { transform: scale(3.19371, 2.15738); }
+	24.2188% { transform: scale(3.19847, 2.15923); }
+	25% { transform: scale(3.20000, 2.15983); }
+	50% { transform: scale(3.20000, 2.15983); }
+	50.7812% { transform: scale(3.19344, 2.15727); }
+	51.5625% { transform: scale(3.17172, 2.14877); }
+	52.3438% { transform: scale(3.13124, 2.13280); }
+	53.125% { transform: scale(3.06730, 2.10721); }
+	53.9062% { transform: scale(2.97363, 2.06893); }
+	54.6875% { transform: scale(2.84136, 2.01317); }
+	55.4688% { transform: scale(2.65780, 1.93232); }
+	56.25% { transform: scale(2.40876, 1.81562); }
+	57.0312% { transform: scale(2.11441, 1.66612); }
+	57.8125% { transform: scale(1.87741, 1.53551); }
+	58.5938% { transform: scale(1.73043, 1.44941); }
+	59.375% { transform: scale(1.63663, 1.39226); }
+	60.1562% { transform: scale(1.57167, 1.35162); }
+	60.9375% { transform: scale(1.52378, 1.32109); }
+	61.7188% { transform: scale(1.48694, 1.29726); }
+	62.5% { transform: scale(1.45772, 1.27815); }
+	63.2812% { transform: scale(1.43407, 1.26254); }
+	64.0625% { transform: scale(1.41462, 1.24961); }
+	64.8438% { transform: scale(1.39847, 1.23880); }
+	65.625% { transform: scale(1.38497, 1.22972); }
+	66.4062% { transform: scale(1.37363, 1.22206); }
+	67.1875% { transform: scale(1.36410, 1.21560); }
+	67.9688% { transform: scale(1.35611, 1.21016); }
+	68.75% { transform: scale(1.34944, 1.20561); }
+	69.5312% { transform: scale(1.34391, 1.20184); }
+	70.3125% { transform: scale(1.33940, 1.19875); }
+	71.0938% { transform: scale(1.33578, 1.19627); }
+	71.875% { transform: scale(1.33297, 1.19434); }
+	72.6562% { transform: scale(1.33089, 1.19291); }
+	73.4375% { transform: scale(1.32946, 1.19193); }
+	74.2188% { transform: scale(1.32864, 1.19137); }
+	75% { transform: scale(1.32837, 1.19119); }
+	100% { transform: scale(1.32837, 1.19119); }
+}
+
+@media (max-width: 767px) {
+	.si-hero .si-hero-crop {
+		animation-name: cropWindowMobile;
+	}
+
+	.si-hero .si-hero-crop .crop-element {
+		animation-name: cropContentMobile;
+	}
+}
+
+@keyframes cropWindowMobile {
+	0% { transform: scale(1.00000, 0.89000); }
+	0.78125% { transform: scale(1.00000, 0.88926); }
+	1.5625% { transform: scale(1.00000, 0.88677); }
+	2.34375% { transform: scale(1.00000, 0.88205); }
+	3.125% { transform: scale(1.00000, 0.87434); }
+	3.90625% { transform: scale(1.00000, 0.86244); }
+	4.6875% { transform: scale(1.00000, 0.84431); }
+	5.46875% { transform: scale(1.00000, 0.81616); }
+	6.25% { transform: scale(1.00000, 0.77110); }
+	7.03125% { transform: scale(1.00000, 0.70416); }
+	7.8125% { transform: scale(1.00000, 0.63500); }
+	8.59375% { transform: scale(1.00000, 0.58260); }
+	9.375% { transform: scale(1.00000, 0.54423); }
+	10.1562% { transform: scale(1.00000, 0.51498); }
+	10.9375% { transform: scale(1.00000, 0.49182); }
+	11.7188% { transform: scale(1.00000, 0.47298); }
+	12.5% { transform: scale(1.00000, 0.45737); }
+	13.2812% { transform: scale(1.00000, 0.44427); }
+	14.0625% { transform: scale(1.00000, 0.43316); }
+	14.8438% { transform: scale(1.00000, 0.42371); }
+	15.625% { transform: scale(1.00000, 0.41563); }
+	16.4062% { transform: scale(1.00000, 0.40873); }
+	17.1875% { transform: scale(1.00000, 0.40284); }
+	17.9688% { transform: scale(1.00000, 0.39783); }
+	18.75% { transform: scale(1.00000, 0.39361); }
+	19.5312% { transform: scale(1.00000, 0.39008); }
+	20.3125% { transform: scale(1.00000, 0.38718); }
+	21.0938% { transform: scale(1.00000, 0.38484); }
+	21.875% { transform: scale(1.00000, 0.38301); }
+	22.6562% { transform: scale(1.00000, 0.38165); }
+	23.4375% { transform: scale(1.00000, 0.38071); }
+	24.2188% { transform: scale(1.00000, 0.38017); }
+	25% { transform: scale(1.00000, 0.38000); }
+	50% { transform: scale(1.00000, 0.38000); }
+	50.7812% { transform: scale(1.00000, 0.38074); }
+	51.5625% { transform: scale(1.00000, 0.38323); }
+	52.3438% { transform: scale(1.00000, 0.38795); }
+	53.125% { transform: scale(1.00000, 0.39566); }
+	53.9062% { transform: scale(1.00000, 0.40756); }
+	54.6875% { transform: scale(1.00000, 0.42569); }
+	55.4688% { transform: scale(1.00000, 0.45384); }
+	56.25% { transform: scale(1.00000, 0.49890); }
+	57.0312% { transform: scale(1.00000, 0.56584); }
+	57.8125% { transform: scale(1.00000, 0.63500); }
+	58.5938% { transform: scale(1.00000, 0.68740); }
+	59.375% { transform: scale(1.00000, 0.72577); }
+	60.1562% { transform: scale(1.00000, 0.75502); }
+	60.9375% { transform: scale(1.00000, 0.77818); }
+	61.7188% { transform: scale(1.00000, 0.79702); }
+	62.5% { transform: scale(1.00000, 0.81263); }
+	63.2812% { transform: scale(1.00000, 0.82573); }
+	64.0625% { transform: scale(1.00000, 0.83684); }
+	64.8438% { transform: scale(1.00000, 0.84629); }
+	65.625% { transform: scale(1.00000, 0.85437); }
+	66.4062% { transform: scale(1.00000, 0.86127); }
+	67.1875% { transform: scale(1.00000, 0.86716); }
+	67.9688% { transform: scale(1.00000, 0.87217); }
+	68.75% { transform: scale(1.00000, 0.87639); }
+	69.5312% { transform: scale(1.00000, 0.87992); }
+	70.3125% { transform: scale(1.00000, 0.88282); }
+	71.0938% { transform: scale(1.00000, 0.88516); }
+	71.875% { transform: scale(1.00000, 0.88699); }
+	72.6562% { transform: scale(1.00000, 0.88835); }
+	73.4375% { transform: scale(1.00000, 0.88929); }
+	74.2188% { transform: scale(1.00000, 0.88983); }
+	75% { transform: scale(1.00000, 0.89000); }
+	100% { transform: scale(1.00000, 0.89000); }
+}
+
+@keyframes cropContentMobile {
+	0% { transform: scale(1.00000, 1.12360); }
+	0.78125% { transform: scale(1.00000, 1.12454); }
+	1.5625% { transform: scale(1.00000, 1.12768); }
+	2.34375% { transform: scale(1.00000, 1.13372); }
+	3.125% { transform: scale(1.00000, 1.14372); }
+	3.90625% { transform: scale(1.00000, 1.15950); }
+	4.6875% { transform: scale(1.00000, 1.18440); }
+	5.46875% { transform: scale(1.00000, 1.22525); }
+	6.25% { transform: scale(1.00000, 1.29685); }
+	7.03125% { transform: scale(1.00000, 1.42014); }
+	7.8125% { transform: scale(1.00000, 1.57480); }
+	8.59375% { transform: scale(1.00000, 1.71646); }
+	9.375% { transform: scale(1.00000, 1.83744); }
+	10.1562% { transform: scale(1.00000, 1.94182); }
+	10.9375% { transform: scale(1.00000, 2.03326); }
+	11.7188% { transform: scale(1.00000, 2.11423); }
+	12.5% { transform: scale(1.00000, 2.18640); }
+	13.2812% { transform: scale(1.00000, 2.25090); }
+	14.0625% { transform: scale(1.00000, 2.30859); }
+	14.8438% { transform: scale(1.00000, 2.36011); }
+	15.625% { transform: scale(1.00000, 2.40598); }
+	16.4062% { transform: scale(1.00000, 2.44662); }
+	17.1875% { transform: scale(1.00000, 2.48239); }
+	17.9688% { transform: scale(1.00000, 2.51362); }
+	18.75% { transform: scale(1.00000, 2.54059); }
+	19.5312% { transform: scale(1.00000, 2.56356); }
+	20.3125% { transform: scale(1.00000, 2.58279); }
+	21.0938% { transform: scale(1.00000, 2.59850); }
+	21.875% { transform: scale(1.00000, 2.61091); }
+	22.6562% { transform: scale(1.00000, 2.62023); }
+	23.4375% { transform: scale(1.00000, 2.62665); }
+	24.2188% { transform: scale(1.00000, 2.63038); }
+	25% { transform: scale(1.00000, 2.63158); }
+	50% { transform: scale(1.00000, 2.63158); }
+	50.7812% { transform: scale(1.00000, 2.62644); }
+	51.5625% { transform: scale(1.00000, 2.60942); }
+	52.3438% { transform: scale(1.00000, 2.57766); }
+	53.125% { transform: scale(1.00000, 2.52743); }
+	53.9062% { transform: scale(1.00000, 2.45365); }
+	54.6875% { transform: scale(1.00000, 2.34914); }
+	55.4688% { transform: scale(1.00000, 2.20341); }
+	56.25% { transform: scale(1.00000, 2.00440); }
+	57.0312% { transform: scale(1.00000, 1.76728); }
+	57.8125% { transform: scale(1.00000, 1.57480); }
+	58.5938% { transform: scale(1.00000, 1.45475); }
+	59.375% { transform: scale(1.00000, 1.37786); }
+	60.1562% { transform: scale(1.00000, 1.32447); }
+	60.9375% { transform: scale(1.00000, 1.28505); }
+	61.7188% { transform: scale(1.00000, 1.25468); }
+	62.5% { transform: scale(1.00000, 1.23058); }
+	63.2812% { transform: scale(1.00000, 1.21104); }
+	64.0625% { transform: scale(1.00000, 1.19498); }
+	64.8438% { transform: scale(1.00000, 1.18163); }
+	65.625% { transform: scale(1.00000, 1.17045); }
+	66.4062% { transform: scale(1.00000, 1.16107); }
+	67.1875% { transform: scale(1.00000, 1.15319); }
+	67.9688% { transform: scale(1.00000, 1.14657); }
+	68.75% { transform: scale(1.00000, 1.14104); }
+	69.5312% { transform: scale(1.00000, 1.13647); }
+	70.3125% { transform: scale(1.00000, 1.13273); }
+	71.0938% { transform: scale(1.00000, 1.12974); }
+	71.875% { transform: scale(1.00000, 1.12741); }
+	72.6562% { transform: scale(1.00000, 1.12568); }
+	73.4375% { transform: scale(1.00000, 1.12450); }
+	74.2188% { transform: scale(1.00000, 1.12381); }
+	75% { transform: scale(1.00000, 1.12360); }
+	100% { transform: scale(1.00000, 1.12360); }
+}
+
+/* ==========  DAYS SELECTOR  ========== */
+.si-days-selector {
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.6s cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.si-days-selector.active {
+	opacity: 1;
+	pointer-events: auto;
+	transition: opacity 1.2s cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.si-days-selector .selector {
+	display: flex;
+	font-family: "Oracle Cyrillic", Sans-Serif;
+	font-size: clamp(0.9375rem, 1.11vw, 1.776rem);
+	line-height: 1.1em;
+	letter-spacing: -0.01em;
+	font-weight: bold;
+	max-height: 5.4vh !important;
+	gap: 0.34vw;
+	align-items: center;
+	justify-content: space-between;
+	background: rgba(255, 255, 255, 0.3);
+	border-radius: 2.43vw;
+	padding: 0.56vw 0.83vw;
+	backdrop-filter: blur(5px);
+	cursor: pointer;
+}
+
+.si-days-selector .text-left {
+	color: #0A3835;
+}
+
+.si-days-selector .text-right {
+	color: #0A38354D;
+}
+
+.si-days-selector .selector.active .text-left {
+	color: #FFFFFF4D;
+}
+
+.si-days-selector .selector.active .text-right {
+	color: #FFFFFF;
+}
+
+.si-days-selector .text-left,
+.si-days-selector .text-right {
+	transition: color 0.5s cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.si-days-selector .toggle-btn {
+	width: 4.11vw;
+	height: 2.68vh;
+	border: none;
+	background: none;
+	padding: 0;
+	position: relative;
+}
+
+.si-days-selector .toggle-btn .bg {
+	position: absolute;
+	inset: 0;
+	background: #FF9FF2;
+	border-radius: 1.82vw;
+	transition: background 0.28s ease;
+}
+
+.si-days-selector .toggle-btn .dot {
+	width: 0.99vw;
+	height: 0.99vw;
+	border-radius: 50%;
+	background: #0A3835;
+	position: absolute;
+	top: 50%;
+	left: 0.42vw;
+	transform: translateY(-50%);
+	transition: left 0.5s cubic-bezier(0.49, 0, 0.01, 1);
+	box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.si-days-selector .selector.active .bg {
+	background: #6DE25B;
+}
+
+.si-days-selector .selector.active .dot {
+	left: 2.7vw;
+}
+
+@media (max-width: 767px) {
+	.si-days-selector .selector {
+		font-size: 6.67vw;
+		border-radius: 14.67vw;
+		padding: 1.55vh 5.02vw;
+		max-height: 7.31vh !important;
+		gap: 2.09vw;
+	}
+
+	.si-days-selector .toggle-btn {
+		width: 24.77vw;
+		height: 4.21vh;
+	}
+
+	.si-days-selector .toggle-btn .bg {
+		border-radius: 8.2vw;
+	}
+
+	.si-days-selector .toggle-btn .dot {
+		width: 5.2vw;
+		height: 5.2vw;
+		left: 1.87vw;
+	}
+
+	.si-days-selector .selector.active .dot {
+		left: 16.95vw;
+	}
+}
+
+/* Day-themed section overrides — each `.section-days-change` carries its own
+   `--*-20days` custom props (authored on the Elementor section); the `.active`
+   state (toggled by days-selector.js) swaps the section to its 20-day theme. */
+.section-10-days,
+.section-20-days {
+	width: 100%;
+	height: max-content;
+}
+
+.section-10-days {
+	display: flex;
+}
+
+.section-20-days {
+	display: none;
+}
+
+.section-10-days.inactive {
+	display: none;
+}
+
+.section-20-days.active {
+	display: flex;
+}
+
+.section-days-change {
+	transition: none;
+}
+
+.section-days-change.active.change-bg {
+	background-color: var(--bgcolor-20days) !important;
+}
+
+.section-days-change.active.change-text h2,
+.section-days-change.active.change-text p,
+.section-days-change.active.change-text :not(.no-change) > span {
+	color: var(--textcolor-20days) !important;
+}
+
+.section-days-change.active.change-tag .si-tag:not(.no-change) {
+	background-color: var(--tagbgcolor-20days);
+}
+
+.section-days-change.active .si-accordion .content {
+	border-color: var(--bordercolor-20days);
+}
+
+.section-days-change.active.change-button .elementor-button {
+	border-color: var(--bordercolor-20days);
+	background: var(--buttonbgcolor-20days);
+}
+
+.section-days-change.active.change-button .elementor-button span {
+	color: var(--buttontextcolor-20days) !important;
+}
+
+/* The accordion trigger icon is mask-based and picks up `currentColor`, so the
+   20-day re-skin to white is just a colour change on the section's accordion
+   triggers — no URL swap, no variable override. */
+.section-days-change.active .si-accordion:not(.dates-accordion) .accordion-trigger {
+	color: #FFFFFF;
+}
+
+.section-days-change.active.change-navigation .si-slider .dots-container .dot,
+.section-days-change.active.change-navigation .si-carousel .dots-container .dot {
+	background: var(--dotcolor-20days);
+}
+
+.section-days-change.active.change-navigation .si-slider .dots-container .indicator,
+.section-days-change.active.change-navigation .si-carousel .dots-container .indicator {
+	background: var(--indicatorcolor-20days);
+}
+
+.section-days-change.active.change-navigation .si-slider .arrows-container .arrow,
+.section-days-change.active.change-navigation .si-carousel .arrows-container .arrow {
+	color: var(--arrowcolor-20days);
+}
+
+.section-days-change.active.change-dots .si-carousel .navigation-container .dots {
+	color: #FFFFFF4D;
+}
+
+/* ==========  POPUPS  ==========
+   The content popup and the slider popup. (The `.video-overlay` lightbox that
+   shares this fixed-overlay pattern lives in the video-overlay component.) */
+.si-popup-container,
+.si-slider-popup-container {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100vh;
+	overflow: auto;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 9999;
+	transition: opacity 600ms cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.si-popup-container.active,
+.si-slider-popup-container.active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.si-popup-container::-webkit-scrollbar {
+	display: none;
+}
+
+.si-popup-container {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* Inside the popup, cap each slide so it sits centered with margin around it
+   rather than running edge-to-edge. Keyed on `.slide` (the slider's canonical
+   structural class — see scroll-system/slider.js) so it works regardless of
+   each slide's inner markup. The `max-height: none` releases the in-page
+   `.si-image-frame--booking` cap (45.92vh) — that cap is correct on the page
+   but blocks the popup's larger height when the same element is reparented in. */
+.si-slider-popup-container .si-slider .slide {
+	width: 87.5vw;
+	height: 87.65vh;
+	max-height: none;
+}
+
+.si-popup-container .close-button,
+.si-slider-popup-container .slider-popup-trigger {
+	transform: rotate(45deg);
+	transition: transform 400ms cubic-bezier(0.49, 0, 0.01, 1);
+	cursor: pointer;
+}
+
+.si-slider .slider-popup-trigger {
+	cursor: pointer;
+}
+
+.si-popup-container .close-button:hover {
+	transform: rotate(45deg) scale(0.8);
+}
+
+.si-popup-container .content {
+	display: none;
+}
+
+.si-popup-container .content.active {
+	display: inline-flex;
+}
+
+/* ==========  ROADMAP  ========== */
+.roadmap-container {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: min(100vh, 100dvh);
+	/* No overflow:hidden here. The clip-path circle is deliberately wider than
+	   the viewport so it can reach the top corners, and overflow would slice it
+	   back to the border box — giving a circle with flat sides. clip-path clips
+	   on its own, so overflow is both unnecessary and harmful. */
+	pointer-events: none;
+	/* Static circular clip. Because it is never animated, it costs nothing:
+	   scaling the container scales the clip with it, so the reveal grows as a
+	   transform instead of a per-frame re-clip. The base state is the FULLY
+	   OPEN scale, so removing .active leaves the panel open while opacity
+	   fades it out. */
+	/* Opaque backstop so the green section behind can never show through
+	   the circle while the layer is being re-rasterised. Set this to the
+	   roadmap's own base colour. */
+	background-color: #0A3835;
+	clip-path: circle(75% at 50% 100%);
+	will-change: transform;
+	transform: scale(1.9);
+	transform-origin: 50% 100%;
+	z-index: 9999;
+	opacity: 0;
+	visibility: hidden;
+}
+
+/* Counter-scales by the exact inverse so the roadmap stays pinned while the
+   circle grows around it. Targets the container's direct children, so no
+   wrapper element is required. */
+.roadmap-container > * {
+	width: 100%;
+	height: 100%;
+	will-change: transform;
+	transform: scale(0.52842);
+	transform-origin: 50% 100%;
+}
+
+/* Open and close share one pair of keyframes; the close plays them in reverse,
+   which also reverses the easing. .closing is held by roadmap.js for the length
+   of the animation, then dropped — by which point the circle is already tiny,
+   so hiding is invisible. */
+.roadmap-container.active,
+.roadmap-container.closing {
+	opacity: 1;
+	visibility: visible;
+}
+
+.roadmap-container.active {
+	pointer-events: auto;
+	animation: roadmapReveal 2400ms linear;
+}
+
+.roadmap-container.active > * {
+	animation: roadmapRevealInner 2400ms linear;
+}
+
+.roadmap-container.closing {
+	pointer-events: none;
+	/* The circle covers the viewport from about scale 1.9 onward, so the top of
+	   the range is invisible. Playing the reverse from t=0 spends over a second
+	   shrinking a circle that is still larger than the screen, which reads as a
+	   dead pause. The negative delay starts the close just before the circle
+	   becomes visible. */
+	animation: roadmapReveal 2400ms linear -1270ms reverse forwards;
+}
+
+.roadmap-container.closing > * {
+	animation: roadmapRevealInner 2400ms linear -1270ms reverse forwards;
+}
+
+@media (max-width: 767px) {
+	/* Tall, narrow viewports need more scale to be covered, so less of the
+	   range is dead — skip a shorter slice. */
+	.roadmap-container.closing {
+		animation: roadmapReveal 2400ms linear -740ms reverse forwards;
+	}
+
+	.roadmap-container.closing > * {
+		animation: roadmapRevealInner 2400ms linear -740ms reverse forwards;
+	}
+}
+
+/* The inverse is non-linear, so the stops are spaced geometrically and carry
+   the cubic-bezier(0.49, 0, 0.01, 1) easing baked in; timing is linear. */
+@keyframes roadmapReveal {
+	0% { transform: scale(0.00800); }
+	1.316% { transform: scale(0.00847); }
+	1.876% { transform: scale(0.00897); }
+	2.32% { transform: scale(0.00949); }
+	2.706% { transform: scale(0.01005); }
+	3.057% { transform: scale(0.01064); }
+	3.386% { transform: scale(0.01126); }
+	3.698% { transform: scale(0.01192); }
+	3.999% { transform: scale(0.01262); }
+	4.292% { transform: scale(0.01336); }
+	4.578% { transform: scale(0.01414); }
+	4.859% { transform: scale(0.01497); }
+	5.137% { transform: scale(0.01585); }
+	5.413% { transform: scale(0.01678); }
+	5.687% { transform: scale(0.01776); }
+	5.961% { transform: scale(0.01881); }
+	6.235% { transform: scale(0.01991); }
+	6.509% { transform: scale(0.02108); }
+	6.783% { transform: scale(0.02231); }
+	7.059% { transform: scale(0.02362); }
+	7.337% { transform: scale(0.02500); }
+	7.616% { transform: scale(0.02647); }
+	7.898% { transform: scale(0.02802); }
+	8.181% { transform: scale(0.02967); }
+	8.468% { transform: scale(0.03141); }
+	8.756% { transform: scale(0.03325); }
+	9.048% { transform: scale(0.03520); }
+	9.343% { transform: scale(0.03726); }
+	9.641% { transform: scale(0.03944); }
+	9.943% { transform: scale(0.04176); }
+	10.25% { transform: scale(0.04421); }
+	10.56% { transform: scale(0.04680); }
+	10.87% { transform: scale(0.04954); }
+	11.18% { transform: scale(0.05245); }
+	11.5% { transform: scale(0.05552); }
+	11.82% { transform: scale(0.05878); }
+	12.15% { transform: scale(0.06222); }
+	12.48% { transform: scale(0.06587); }
+	12.81% { transform: scale(0.06974); }
+	13.15% { transform: scale(0.07382); }
+	13.49% { transform: scale(0.07815); }
+	13.84% { transform: scale(0.08274); }
+	14.19% { transform: scale(0.08759); }
+	14.54% { transform: scale(0.09272); }
+	14.89% { transform: scale(0.09816); }
+	15.25% { transform: scale(0.10392); }
+	15.61% { transform: scale(0.11001); }
+	15.98% { transform: scale(0.11646); }
+	16.34% { transform: scale(0.12329); }
+	16.71% { transform: scale(0.13052); }
+	17.09% { transform: scale(0.13817); }
+	17.46% { transform: scale(0.14627); }
+	17.84% { transform: scale(0.15485); }
+	18.22% { transform: scale(0.16393); }
+	18.6% { transform: scale(0.17354); }
+	18.98% { transform: scale(0.18372); }
+	19.36% { transform: scale(0.19449); }
+	19.75% { transform: scale(0.20589); }
+	20.13% { transform: scale(0.21796); }
+	20.52% { transform: scale(0.23075); }
+	20.91% { transform: scale(0.24428); }
+	21.29% { transform: scale(0.25860); }
+	21.68% { transform: scale(0.27376); }
+	22.06% { transform: scale(0.28981); }
+	22.45% { transform: scale(0.30681); }
+	22.83% { transform: scale(0.32480); }
+	23.21% { transform: scale(0.34384); }
+	23.59% { transform: scale(0.36400); }
+	23.98% { transform: scale(0.38535); }
+	24.36% { transform: scale(0.40794); }
+	24.74% { transform: scale(0.43186); }
+	25.12% { transform: scale(0.45718); }
+	25.5% { transform: scale(0.48399); }
+	25.89% { transform: scale(0.51237); }
+	26.28% { transform: scale(0.54241); }
+	26.68% { transform: scale(0.57422); }
+	27.09% { transform: scale(0.60789); }
+	27.5% { transform: scale(0.64353); }
+	27.94% { transform: scale(0.68127); }
+	28.4% { transform: scale(0.72121); }
+	28.88% { transform: scale(0.76350); }
+	29.41% { transform: scale(0.80827); }
+	29.98% { transform: scale(0.85566); }
+	30.61% { transform: scale(0.90584); }
+	31.32% { transform: scale(0.95895); }
+	32.13% { transform: scale(1.01518); }
+	33.07% { transform: scale(1.07470); }
+	34.17% { transform: scale(1.13772); }
+	35.5% { transform: scale(1.20443); }
+	37.11% { transform: scale(1.27505); }
+	39.1% { transform: scale(1.34982); }
+	41.63% { transform: scale(1.42896); }
+	44.91% { transform: scale(1.51275); }
+	49.33% { transform: scale(1.60145); }
+	55.65% { transform: scale(1.69535); }
+	65.8% { transform: scale(1.79476); }
+	100% { transform: scale(1.90000); }
+}
+
+@keyframes roadmapRevealInner {
+	0% { transform: scale(125.50000); }
+	1.316% { transform: scale(118.54882); }
+	1.876% { transform: scale(111.98265); }
+	2.32% { transform: scale(105.78016); }
+	2.706% { transform: scale(99.92122); }
+	3.057% { transform: scale(94.38680); }
+	3.386% { transform: scale(89.15891); }
+	3.698% { transform: scale(84.22059); }
+	3.999% { transform: scale(79.55578); }
+	4.292% { transform: scale(75.14936); }
+	4.578% { transform: scale(70.98699); }
+	4.859% { transform: scale(67.05517); }
+	5.137% { transform: scale(63.34113); }
+	5.413% { transform: scale(59.83279); }
+	5.687% { transform: scale(56.51878); }
+	5.961% { transform: scale(53.38832); }
+	6.235% { transform: scale(50.43126); }
+	6.509% { transform: scale(47.63798); }
+	6.783% { transform: scale(44.99941); }
+	7.059% { transform: scale(42.50699); }
+	7.337% { transform: scale(40.15261); }
+	7.616% { transform: scale(37.92864); }
+	7.898% { transform: scale(35.82786); }
+	8.181% { transform: scale(33.84343); }
+	8.468% { transform: scale(31.96891); }
+	8.756% { transform: scale(30.19822); }
+	9.048% { transform: scale(28.52560); }
+	9.343% { transform: scale(26.94563); }
+	9.641% { transform: scale(25.45317); }
+	9.943% { transform: scale(24.04337); }
+	10.25% { transform: scale(22.71166); }
+	10.56% { transform: scale(21.45371); }
+	10.87% { transform: scale(20.26543); }
+	11.18% { transform: scale(19.14297); }
+	11.5% { transform: scale(18.08268); }
+	11.82% { transform: scale(17.08112); }
+	12.15% { transform: scale(16.13503); }
+	12.48% { transform: scale(15.24135); }
+	12.81% { transform: scale(14.39716); }
+	13.15% { transform: scale(13.59973); }
+	13.49% { transform: scale(12.84647); }
+	13.84% { transform: scale(12.13493); }
+	14.19% { transform: scale(11.46280); }
+	14.54% { transform: scale(10.82790); }
+	14.89% { transform: scale(10.22817); }
+	15.25% { transform: scale(9.66165); }
+	15.61% { transform: scale(9.12651); }
+	15.98% { transform: scale(8.62102); }
+	16.34% { transform: scale(8.14352); }
+	16.71% { transform: scale(7.69246); }
+	17.09% { transform: scale(7.26639); }
+	17.46% { transform: scale(6.86392); }
+	17.84% { transform: scale(6.48375); }
+	18.22% { transform: scale(6.12462); }
+	18.6% { transform: scale(5.78539); }
+	18.98% { transform: scale(5.46495); }
+	19.36% { transform: scale(5.16226); }
+	19.75% { transform: scale(4.87633); }
+	20.13% { transform: scale(4.60624); }
+	20.52% { transform: scale(4.35111); }
+	20.91% { transform: scale(4.11011); }
+	21.29% { transform: scale(3.88246); }
+	21.68% { transform: scale(3.66742); }
+	22.06% { transform: scale(3.46429); }
+	22.45% { transform: scale(3.27241); }
+	22.83% { transform: scale(3.09116); }
+	23.21% { transform: scale(2.91995); }
+	23.59% { transform: scale(2.75822); }
+	23.98% { transform: scale(2.60545); }
+	24.36% { transform: scale(2.46114); }
+	24.74% { transform: scale(2.32482); }
+	25.12% { transform: scale(2.19605); }
+	25.5% { transform: scale(2.07442); }
+	25.89% { transform: scale(1.95952); }
+	26.28% { transform: scale(1.85099); }
+	26.68% { transform: scale(1.74846); }
+	27.09% { transform: scale(1.65162); }
+	27.5% { transform: scale(1.56014); }
+	27.94% { transform: scale(1.47373); }
+	28.4% { transform: scale(1.39210); }
+	28.88% { transform: scale(1.31499); }
+	29.41% { transform: scale(1.24216); }
+	29.98% { transform: scale(1.17336); }
+	30.61% { transform: scale(1.10837); }
+	31.32% { transform: scale(1.04698); }
+	32.13% { transform: scale(0.98899); }
+	33.07% { transform: scale(0.93421); }
+	34.17% { transform: scale(0.88247); }
+	35.5% { transform: scale(0.83359); }
+	37.11% { transform: scale(0.78742); }
+	39.1% { transform: scale(0.74380); }
+	41.63% { transform: scale(0.70261); }
+	44.91% { transform: scale(0.66369); }
+	49.33% { transform: scale(0.62693); }
+	55.65% { transform: scale(0.59221); }
+	65.8% { transform: scale(0.55941); }
+	100% { transform: scale(0.52842); }
+}
+
+/* Once the reveal finishes, the roadmap covers the whole viewport and the
+   cover behind it is redundant. roadmap.js hides it then, so it cannot be
+   composited over the roadmap during raster churn. */
+.roadmap-cover.is-covered {
+	visibility: hidden;
+}
+
+.roadmap-cover .mandala {
+	width: 100vw;
+	height: var(--vh-safe);
+	transition: transform 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+	/* No will-change / preserve-3d / backface-visibility here. They force a
+	   permanently composited 3D layer, so the scale(5.898) below would make
+	   Chrome hold a ~8500x5300 CSS-px surface (4x that on Retina) as one
+	   texture. Without them the transform still animates on the GPU, but
+	   Chrome rasterizes lazily and only the visible tiles. */
+	transform-origin: center center;
+}
+
+.roadmap-cover.active .mandala {
+	transform: scale(5.898) rotate(-270deg);
+}
+
+/* ==========  ROADMAP STEPS  ==========
+   The contents of the roadmap template (Elementor template 8678), rendered
+   inside `.roadmap-container`. roadmap-steps.js (site/components/roadmap/)
+   sets one `stepN` class plus `forwards` / `backwards` on `.si-roadmap`; every
+   step's look below is keyed on those classes.
+
+   Every selector is rooted at `.roadmap-container`. The template's own
+   Elementor CSS (post-8678.css) prints later, in the body, at the specificity
+   of three classes; the extra root class keeps these rules winning the same
+   ties they won when they were an inline block inside the template. */
+.roadmap-container .si-roadmap {
+    position: relative;
+    --back-button-opacity: 1;
+    --back-button-pointer-events: auto;
+    --back-button-color: #FFFFFF;
+    --back-button-transition-delay: 1200ms;
+    --back-button-position: 15.18vh;
+    --vh-safe: min(100vh, 100dvh);
+    --vh-safe-neg: calc(var(--vh-safe) * -1);
+}
+@media (max-width:767px) {
+    .roadmap-container .si-roadmap {
+        --back-button-position: 8vh;
+    }
+}
+
+.roadmap-container .si-roadmap .full-height {
+    min-height: var(--vh-safe);
+}
+
+.roadmap-container .si-roadmap .roadmap-section {
+    position: absolute !important;
+    width: 100vw;
+    height: var(--vh-safe);
+    top: 0;
+    left: 0;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section1,
+.roadmap-container .si-roadmap .roadmap-section.section3,
+.roadmap-container .si-roadmap .roadmap-section.section5,
+.roadmap-container .si-roadmap .roadmap-section.section7,
+.roadmap-container .si-roadmap .roadmap-section.section9 {
+    opacity: 0;
+}
+
+.roadmap-container .si-roadmap .roadmap-section .si-mandala {
+    width: 100vw;
+    height: var(--vh-safe);
+    transition: transform 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+    transform-origin: center center;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section3 .si-mandala,
+.roadmap-container .si-roadmap .roadmap-section.section5 .si-mandala,
+.roadmap-container .si-roadmap .roadmap-section.section7 .si-mandala,
+.roadmap-container .si-roadmap .roadmap-section.section9 .si-mandala {
+    transform: scale(5.898) rotate(-270deg);
+}
+
+/* Internal section iris.
+   The section carries a static circular clip and is scaled, so the clip scales
+   with it and the reveal is a pure transform. .si-iris-inner counter-scales by
+   the inverse to hold the content at natural size. Keyframe stops are spaced
+   geometrically with the cubic-bezier(0.49, 0, 0.01, 1) easing baked into
+   their values, so the timing function is linear.
+   Opacity is declared at 0%, the fade stop and 100% — omitting 100% makes the
+   browser fabricate that stop from the base value and fade the section away.
+   No permanent will-change: the running animation promotes the layers itself,
+   and keeping eight full-viewport layers promoted at rest costs GPU memory.
+   roadmap-steps.js toggles .iris-open / .iris-close from each section's
+   data-iris-from / data-iris-to range; a section open at load also gets
+   .iris-instant, which starts it at its final frame. */
+
+.roadmap-container .si-roadmap .roadmap-section.section2,
+.roadmap-container .si-roadmap .roadmap-section.section4,
+.roadmap-container .si-roadmap .roadmap-section.section6,
+.roadmap-container .si-roadmap .roadmap-section.section8 {
+    clip-path: circle(75% at 50% 100%);
+    overflow: visible;
+    transform: scale(0.02);
+    transform-origin: 50% 100%;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.iris-open,
+.roadmap-container .si-roadmap .roadmap-section.iris-close {
+    visibility: visible;
+}
+
+.roadmap-container .si-roadmap .roadmap-section .si-iris-inner {
+    width: 100%;
+    height: 100%;
+    transform: scale(50.20000);
+    transform-origin: 50% 100%;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.iris-open {
+    animation: irisReveal 2400ms linear forwards;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.iris-open .si-iris-inner {
+    animation: irisRevealInner 2400ms linear forwards;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.iris-open.iris-instant,
+.roadmap-container .si-roadmap .roadmap-section.iris-open.iris-instant .si-iris-inner {
+    animation-duration: 0s;
+}
+
+/* The circle already covers the viewport from about scale 1.3, so the top of
+   the range is invisible; the negative delay skips it. */
+.roadmap-container .si-roadmap .roadmap-section.iris-close {
+    animation: irisReveal 2400ms linear -1270ms reverse forwards;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.iris-close .si-iris-inner {
+    animation: irisRevealInner 2400ms linear -1270ms reverse forwards;
+}
+
+/* Tall viewports need more scale to be covered, so less of the range is dead. */
+@media (max-width: 767px) {
+    .roadmap-container .si-roadmap .roadmap-section.iris-close {
+        animation: irisReveal 2400ms linear -740ms reverse forwards;
+    }
+
+    .roadmap-container .si-roadmap .roadmap-section.iris-close .si-iris-inner {
+        animation: irisRevealInner 2400ms linear -740ms reverse forwards;
+    }
+}
+
+@keyframes irisReveal {
+    0% { transform: scale(0.02000); opacity: 0; }
+    2.069% { transform: scale(0.02117); }
+    2.937% { transform: scale(0.02241); }
+    3.619% { transform: scale(0.02372); }
+    4.21% { transform: scale(0.02511); }
+    4.744% { transform: scale(0.02659); }
+    5.241% { transform: scale(0.02814); opacity: 1; }
+    5.711% { transform: scale(0.02979); }
+    6.162% { transform: scale(0.03154); }
+    6.597% { transform: scale(0.03338); }
+    7.021% { transform: scale(0.03534); }
+    7.436% { transform: scale(0.03741); }
+    7.844% { transform: scale(0.03960); }
+    8.247% { transform: scale(0.04192); }
+    8.646% { transform: scale(0.04437); }
+    9.041% { transform: scale(0.04697); }
+    9.434% { transform: scale(0.04972); }
+    9.825% { transform: scale(0.05264); }
+    10.22% { transform: scale(0.05572); }
+    10.61% { transform: scale(0.05898); }
+    11% { transform: scale(0.06244); }
+    11.39% { transform: scale(0.06610); }
+    11.78% { transform: scale(0.06997); }
+    12.17% { transform: scale(0.07407); }
+    12.56% { transform: scale(0.07841); }
+    12.95% { transform: scale(0.08300); }
+    13.35% { transform: scale(0.08786); }
+    13.74% { transform: scale(0.09301); }
+    14.14% { transform: scale(0.09845); }
+    14.54% { transform: scale(0.10422); }
+    14.94% { transform: scale(0.11033); }
+    15.34% { transform: scale(0.11679); }
+    15.74% { transform: scale(0.12363); }
+    16.15% { transform: scale(0.13087); }
+    16.55% { transform: scale(0.13854); }
+    16.96% { transform: scale(0.14665); }
+    17.36% { transform: scale(0.15524); }
+    17.77% { transform: scale(0.16433); }
+    18.18% { transform: scale(0.17396); }
+    18.59% { transform: scale(0.18415); }
+    18.99% { transform: scale(0.19494); }
+    19.4% { transform: scale(0.20635); }
+    19.81% { transform: scale(0.21844); }
+    20.21% { transform: scale(0.23124); }
+    20.62% { transform: scale(0.24478); }
+    21.03% { transform: scale(0.25912); }
+    21.43% { transform: scale(0.27430); }
+    21.83% { transform: scale(0.29036); }
+    22.23% { transform: scale(0.30737); }
+    22.63% { transform: scale(0.32538); }
+    23.03% { transform: scale(0.34443); }
+    23.42% { transform: scale(0.36461); }
+    23.82% { transform: scale(0.38597); }
+    24.21% { transform: scale(0.40858); }
+    24.6% { transform: scale(0.43251); }
+    24.99% { transform: scale(0.45784); }
+    25.39% { transform: scale(0.48466); }
+    25.78% { transform: scale(0.51305); }
+    26.18% { transform: scale(0.54310); }
+    26.58% { transform: scale(0.57491); }
+    27% { transform: scale(0.60859); }
+    27.42% { transform: scale(0.64423); }
+    27.86% { transform: scale(0.68197); }
+    28.32% { transform: scale(0.72192); }
+    28.81% { transform: scale(0.76420); }
+    29.33% { transform: scale(0.80897); }
+    29.9% { transform: scale(0.85635); }
+    30.54% { transform: scale(0.90651); }
+    31.24% { transform: scale(0.95961); }
+    32.05% { transform: scale(1.01582); }
+    32.99% { transform: scale(1.07532); }
+    34.1% { transform: scale(1.13831); }
+    35.42% { transform: scale(1.20498); }
+    37.02% { transform: scale(1.27557); }
+    39.02% { transform: scale(1.35028); }
+    41.54% { transform: scale(1.42937); }
+    44.82% { transform: scale(1.51310); }
+    49.24% { transform: scale(1.60173); }
+    55.56% { transform: scale(1.69555); }
+    65.73% { transform: scale(1.79487); }
+    100% { transform: scale(1.90000); opacity: 1; }
+}
+
+@keyframes irisRevealInner {
+    0% { transform: scale(50.20000); }
+    2.069% { transform: scale(47.42225); }
+    2.937% { transform: scale(44.79821); }
+    3.619% { transform: scale(42.31936); }
+    4.21% { transform: scale(39.97768); }
+    4.744% { transform: scale(37.76557); }
+    5.241% { transform: scale(35.67586); }
+    5.711% { transform: scale(33.70178); }
+    6.162% { transform: scale(31.83694); }
+    6.597% { transform: scale(30.07529); }
+    7.021% { transform: scale(28.41111); }
+    7.436% { transform: scale(26.83902); }
+    7.844% { transform: scale(25.35392); }
+    8.247% { transform: scale(23.95100); }
+    8.646% { transform: scale(22.62570); }
+    9.041% { transform: scale(21.37374); }
+    9.434% { transform: scale(20.19105); }
+    9.825% { transform: scale(19.07381); }
+    10.22% { transform: scale(18.01839); }
+    10.61% { transform: scale(17.02136); }
+    11% { transform: scale(16.07951); }
+    11.39% { transform: scale(15.18977); }
+    11.78% { transform: scale(14.34927); }
+    12.17% { transform: scale(13.55527); }
+    12.56% { transform: scale(12.80521); }
+    12.95% { transform: scale(12.09665); }
+    13.35% { transform: scale(11.42730); }
+    13.74% { transform: scale(10.79498); }
+    14.14% { transform: scale(10.19766); }
+    14.54% { transform: scale(9.63338); }
+    14.94% { transform: scale(9.10033); }
+    15.34% { transform: scale(8.59678); }
+    15.74% { transform: scale(8.12109); }
+    16.15% { transform: scale(7.67172); }
+    16.55% { transform: scale(7.24722); }
+    16.96% { transform: scale(6.84620); }
+    17.36% { transform: scale(6.46738); }
+    17.77% { transform: scale(6.10951); }
+    18.18% { transform: scale(5.77145); }
+    18.59% { transform: scale(5.45210); }
+    18.99% { transform: scale(5.15041); }
+    19.4% { transform: scale(4.86542); }
+    19.81% { transform: scale(4.59620); }
+    20.21% { transform: scale(4.34187); }
+    20.62% { transform: scale(4.10162); }
+    21.03% { transform: scale(3.87467); }
+    21.43% { transform: scale(3.66027); }
+    21.83% { transform: scale(3.45773); }
+    22.23% { transform: scale(3.26640); }
+    22.63% { transform: scale(3.08566); }
+    23.03% { transform: scale(2.91492); }
+    23.42% { transform: scale(2.75363); }
+    23.82% { transform: scale(2.60126); }
+    24.21% { transform: scale(2.45732); }
+    24.6% { transform: scale(2.32135); }
+    24.99% { transform: scale(2.19290); }
+    25.39% { transform: scale(2.07156); }
+    25.78% { transform: scale(1.95693); }
+    26.18% { transform: scale(1.84865); }
+    26.58% { transform: scale(1.74636); }
+    27% { transform: scale(1.64972); }
+    27.42% { transform: scale(1.55844); }
+    27.86% { transform: scale(1.47220); }
+    28.32% { transform: scale(1.39074); }
+    28.81% { transform: scale(1.31379); }
+    29.33% { transform: scale(1.24109); }
+    29.9% { transform: scale(1.17242); }
+    30.54% { transform: scale(1.10754); }
+    31.24% { transform: scale(1.04626); }
+    32.05% { transform: scale(0.98836); }
+    32.99% { transform: scale(0.93367); }
+    34.1% { transform: scale(0.88201); }
+    35.42% { transform: scale(0.83321); }
+    37.02% { transform: scale(0.78710); }
+    39.02% { transform: scale(0.74355); }
+    41.54% { transform: scale(0.70241); }
+    44.82% { transform: scale(0.66354); }
+    49.24% { transform: scale(0.62682); }
+    55.56% { transform: scale(0.59214); }
+    65.73% { transform: scale(0.55937); }
+    100% { transform: scale(0.52842); }
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section2 .content,
+.roadmap-container .si-roadmap .roadmap-section.section4 .content,
+.roadmap-container .si-roadmap .roadmap-section.section6 .content,
+.roadmap-container .si-roadmap .roadmap-section.section8 .content,
+.roadmap-container .si-roadmap .roadmap-section.section4 .grouped-content,
+.roadmap-container .si-roadmap .roadmap-section.section6 .grouped-content {
+    transition: transform 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.roadmap-container .si-roadmap.forwards .roadmap-section .t1,
+.roadmap-container .si-roadmap.backwards .roadmap-section .t3 {
+    transition-delay: 0;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t2,
+.roadmap-container .si-roadmap.backwards .roadmap-section .t2 {
+    transition-delay: 100ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t3,
+.roadmap-container .si-roadmap.backwards .roadmap-section .t1 {
+    transition-delay: 200ms;
+}
+
+.roadmap-container .si-roadmap.forwards .roadmap-section .t11 {
+    transition-delay: 0;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t12 {
+    transition-delay: 1000ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t13 {
+    transition-delay: 1100ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t14 {
+    transition-delay: 1200ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t15 {
+    transition-delay: 1300ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t16 {
+    transition-delay: 1400ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t17 {
+    transition-delay: 1500ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t11 {
+    transition-delay: 1000ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t12 {
+    transition-delay: 500ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t13 {
+    transition-delay: 400ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t14 {
+    transition-delay: 300ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t15 {
+    transition-delay: 200ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t16 {
+    transition-delay: 100ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t17 {
+    transition-delay: 0;
+}
+
+.roadmap-container .si-roadmap.forwards .roadmap-section .t21 {
+    transition-delay: 0;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t22 {
+    transition-delay: 300ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t23 {
+    transition-delay: 400ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t24 {
+    transition-delay: 500ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t25 {
+    transition-delay: 600ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t26 {
+    transition-delay: 700ms;
+}
+.roadmap-container .si-roadmap.forwards .roadmap-section .t27 {
+    transition-delay: 800ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t21 {
+    transition-delay: 1000ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t22 {
+    transition-delay: 500ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t23 {
+    transition-delay: 500ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t24 {
+    transition-delay: 300ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t25 {
+    transition-delay: 200ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t26 {
+    transition-delay: 100ms;
+}
+.roadmap-container .si-roadmap.backwards .roadmap-section .t27 {
+    transition-delay: 0;
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section2 .content,
+.roadmap-container .si-roadmap .roadmap-section.section4 .content,
+.roadmap-container .si-roadmap .roadmap-section.section6 .content,
+.roadmap-container .si-roadmap .roadmap-section.section8 .content {
+    transform: translateY(var(--vh-safe));
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section2 .content.centered,
+.roadmap-container .si-roadmap .roadmap-section.section4 .content.centered,
+.roadmap-container .si-roadmap .roadmap-section.section6 .content.centered,
+.roadmap-container .si-roadmap .roadmap-section.section8 .content.centered {
+    transform: translateX(-50%) translateY(var(--vh-safe));
+}
+@media (max-width:767px) {
+    .roadmap-container .si-roadmap .roadmap-section.section2 .content.centered,
+    .roadmap-container .si-roadmap .roadmap-section.section4 .content.centered,
+    .roadmap-container .si-roadmap .roadmap-section.section6 .content.centered,
+    .roadmap-container .si-roadmap .roadmap-section.section8 .content.centered {
+        transform: translateY(var(--vh-safe));
+    }
+}
+
+.roadmap-container .si-roadmap.step1 .roadmap-section.section1,
+.roadmap-container .si-roadmap.step3 .roadmap-section.section3,
+.roadmap-container .si-roadmap.step4 .roadmap-section.section3,
+.roadmap-container .si-roadmap.step5 .roadmap-section.section3,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section5,
+.roadmap-container .si-roadmap.step10 .roadmap-section.section5,
+.roadmap-container .si-roadmap.step11 .roadmap-section.section5,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section7,
+.roadmap-container .si-roadmap.step17 .roadmap-section.section7,
+.roadmap-container .si-roadmap.step18 .roadmap-section.section7,
+.roadmap-container .si-roadmap.step20 .roadmap-section.section9,
+.roadmap-container .si-roadmap.step21 .roadmap-section.section9 {
+    opacity: 1;
+}
+
+.roadmap-container .si-roadmap.step1 .roadmap-section.section1 .si-mandala,
+.roadmap-container .si-roadmap.step5 .roadmap-section.section3 .si-mandala,
+.roadmap-container .si-roadmap.step11 .roadmap-section.section5 .si-mandala,
+.roadmap-container .si-roadmap.step18 .roadmap-section.section7 .si-mandala {
+    transform: scale(5.898) rotate(-270deg);
+}
+.roadmap-container .si-roadmap.step4 .roadmap-section.section3 .si-mandala,
+.roadmap-container .si-roadmap.step10 .roadmap-section.section5 .si-mandala,
+.roadmap-container .si-roadmap.step17 .roadmap-section.section7 .si-mandala,
+.roadmap-container .si-roadmap.step21 .roadmap-section.section9 .si-mandala {
+    transform: scale(1) rotate(0deg);
+}
+
+.roadmap-container .si-roadmap.step1 .roadmap-section.section2 .content1,
+.roadmap-container .si-roadmap.step2 .roadmap-section.section2 .content2,
+.roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content3,
+.roadmap-container .si-roadmap.step5 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .content5,
+.roadmap-container .si-roadmap.step11 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .content5,
+.roadmap-container .si-roadmap.step18 .roadmap-section.section8 .content1,
+.roadmap-container .si-roadmap.step19 .roadmap-section.section8 .content2,
+.roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content3 {
+    transform: translateX(-50%) translateY(0);
+}
+@media (max-width:767px) {
+    .roadmap-container .si-roadmap.step1 .roadmap-section.section2 .content1,
+    .roadmap-container .si-roadmap.step2 .roadmap-section.section2 .content2,
+    .roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content3,
+    .roadmap-container .si-roadmap.step5 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step9 .roadmap-section.section4 .content5,
+    .roadmap-container .si-roadmap.step11 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step16 .roadmap-section.section6 .content5,
+    .roadmap-container .si-roadmap.step18 .roadmap-section.section8 .content1,
+    .roadmap-container .si-roadmap.step19 .roadmap-section.section8 .content2,
+    .roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content3 {
+        transform: translateY(0);
+    }
+}
+
+.roadmap-container .si-roadmap.step6 .roadmap-section.section4 .gc1 .c1,
+.roadmap-container .si-roadmap.step6 .roadmap-section.section4 .gc1 .c2,
+.roadmap-container .si-roadmap.step6 .roadmap-section.section4 .gc1 .c3,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc1 .c1,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc1 .c2,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc1 .c3,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc2 .c1,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc2 .c2,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc2 .c3,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc2 .c4,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .gc2 .c5,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc1 .c1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc1 .c2,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc1 .c3,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc2 .c1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc2 .c2,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc2 .c3,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc2 .c4,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc2 .c5,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc3 .c1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc3 .c2,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .gc3 .c3,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc1 .c1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc1 .c2,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc1 .c3,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc2 .c1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc2 .c2,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc2 .c3,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc2 .c4,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc2 .c5,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc3 .c1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc3 .c2,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .gc3 .c3,
+.roadmap-container .si-roadmap.step12 .roadmap-section.section6 .gc1 .c1,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 .gc1 .c1,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 .gc2 .c1,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 .gc2 .c2,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 .gc2 .c3,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc1 .c1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc2 .c1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc2 .c2,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc2 .c3,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c2,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c3,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c4,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c5,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .gc3 .c6,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc1 .c1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc2 .c1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc2 .c2,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc2 .c3,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c2,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c3,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c4,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c5,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc3 .c6,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc4 .c1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc4 .c2,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc4 .c3,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .gc4 .c4,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc1 .c1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc2 .c1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc2 .c2,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc2 .c3,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c2,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c3,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c4,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c5,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc3 .c6,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc4 .c1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc4 .c2,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc4 .c3,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .gc4 .c4 {
+    transform: translateY(0);
+}
+.roadmap-container .si-roadmap.step2 .roadmap-section.section2 .content1,
+.roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content1,
+.roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content2,
+.roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content1,
+.roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content2,
+.roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content3,
+.roadmap-container .si-roadmap.step6 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step10 .roadmap-section.section4 .content1,
+.roadmap-container .si-roadmap.step10 .roadmap-section.section4 .content5,
+.roadmap-container .si-roadmap.step12 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step17 .roadmap-section.section6 .content1,
+.roadmap-container .si-roadmap.step17 .roadmap-section.section6 .content5,
+.roadmap-container .si-roadmap.step19 .roadmap-section.section8 .content1,
+.roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content1,
+.roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content2,
+.roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content1,
+.roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content2,
+.roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content3 {
+    transform: translateX(-50%) translateY(var(--vh-safe-neg));
+}
+@media (max-width:767px) {
+    .roadmap-container .si-roadmap.step2 .roadmap-section.section2 .content1,
+    .roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content1,
+    .roadmap-container .si-roadmap.step3 .roadmap-section.section2 .content2,
+    .roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content1,
+    .roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content2,
+    .roadmap-container .si-roadmap.step4 .roadmap-section.section2 .content3,
+    .roadmap-container .si-roadmap.step6 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step7 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step8 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step9 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step10 .roadmap-section.section4 .content1,
+    .roadmap-container .si-roadmap.step10 .roadmap-section.section4 .content5,
+    .roadmap-container .si-roadmap.step12 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step13 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step14 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step15 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step16 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step17 .roadmap-section.section6 .content1,
+    .roadmap-container .si-roadmap.step17 .roadmap-section.section6 .content5,
+    .roadmap-container .si-roadmap.step19 .roadmap-section.section8 .content1,
+    .roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content1,
+    .roadmap-container .si-roadmap.step20 .roadmap-section.section8 .content2,
+    .roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content1,
+    .roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content2,
+    .roadmap-container .si-roadmap.step21 .roadmap-section.section8 .content3 {
+        transform: translateY(var(--vh-safe-neg));
+    }
+}
+
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 .grouped-content,
+.roadmap-container .si-roadmap.step10 .roadmap-section.section4 .grouped-content,
+.roadmap-container .si-roadmap.step16 .roadmap-section.section6 .grouped-content,
+.roadmap-container .si-roadmap.step17 .roadmap-section.section6 .grouped-content {
+    transform: translateY(calc(var(--vh-safe) * -2));
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section4 #s4-drawLine1,
+.roadmap-container .si-roadmap .roadmap-section.section4 #s4-drawLine2,
+.roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine1,
+.roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine2,
+.roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine3,
+.roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine4 {
+    stroke: #FFF;
+    stroke-width: 0.069vw;
+    fill: none;
+    stroke-linecap: square;
+
+    stroke-dasharray: 750;
+    stroke-dashoffset: 750;
+
+    transition: stroke-dashoffset 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.roadmap-container .si-roadmap .roadmap-section.section6 #s6-heartdraw {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    transition: stroke-dashoffset 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+    transition-delay: 2400ms;
+}
+
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 #s6-heartdraw {
+    transition-delay: 0ms;
+}
+
+.roadmap-container .si-roadmap.step7 .roadmap-section.section4 #s4-drawLine1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 #s4-drawLine1,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 #s4-drawLine1,
+.roadmap-container .si-roadmap.step8 .roadmap-section.section4 #s4-drawLine2,
+.roadmap-container .si-roadmap.step9 .roadmap-section.section4 #s4-drawLine2,
+.roadmap-container .si-roadmap.step13 .roadmap-section.section6 #s6-drawLine1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 #s6-drawLine1,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 #s6-drawLine2,
+.roadmap-container .si-roadmap.step14 .roadmap-section.section6 #s6-heartdraw,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 #s6-drawLine1,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 #s6-drawLine2,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 #s6-drawLine3,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 #s6-drawLine4,
+.roadmap-container .si-roadmap.step15 .roadmap-section.section6 #s6-heartdraw {
+    stroke-dashoffset: 0;
+}
+
+.roadmap-container .si-roadmap.step2,
+.roadmap-container .si-roadmap.step6,
+.roadmap-container .si-roadmap.step7,
+.roadmap-container .si-roadmap.step8,
+.roadmap-container .si-roadmap.step12,
+.roadmap-container .si-roadmap.step13,
+.roadmap-container .si-roadmap.step14,
+.roadmap-container .si-roadmap.step15,
+.roadmap-container .si-roadmap.step19,
+.roadmap-container .si-roadmap.step20,
+.roadmap-container .si-roadmap.step21 {
+    --back-button-opacity: 0;
+    --back-button-pointer-events: none;
+}
+.roadmap-container .si-roadmap.step4,
+.roadmap-container .si-roadmap.step10,
+.roadmap-container .si-roadmap.step17 {
+    --back-button-color: #0A3835;
+}
+
+.roadmap-container .si-roadmap.step2,
+.roadmap-container .si-roadmap.step6,
+.roadmap-container .si-roadmap.step12,
+.roadmap-container .si-roadmap.step19 {
+    --back-button-transition-delay: 0ms;
+}
+
+.roadmap-container .si-backtotrip-button {
+    position: absolute;
+    left: 50%;
+    top: var(--back-button-position);
+    opacity: var(--back-button-opacity);
+    pointer-events: var(--back-button-pointer-events);
+    transform: translateX(-50%);
+    transition: opacity 800ms cubic-bezier(0.49, 0, 0.01, 1) !important;
+    transition-delay: var(--back-button-transition-delay) !important;
+    cursor: pointer;
+}
+
+.roadmap-container .si-backtotrip-button span {
+    color: var(--back-button-color) !important;
+    transition: color 2400ms cubic-bezier(0.49, 0, 0.01, 1);
+}
+
+.roadmap-container .s4-linedraw {
+    height: 7.28vh;
+    width: 43.2vw;
+}
+
+@media (max-width:767px) {
+    .roadmap-container .si-roadmap .roadmap-section.section4 #s4-drawLine1,
+    .roadmap-container .si-roadmap .roadmap-section.section4 #s4-drawLine2,
+    .roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine1,
+    .roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine2,
+    .roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine3,
+    .roadmap-container .si-roadmap .roadmap-section.section6 #s6-drawLine4 {
+        stroke-width: 0.27vw;
+    }
+
+    .roadmap-container .s4-linedraw {
+        height: 10vh;
+        width: 100%;
+        transform: scaleX(-1);
+    }
+
+    .roadmap-container .s6-linedraw.rotated {
+        transform: scaleX(-1);
+    }
+}
+
+/* ==========  PRODUCT SLIDER  ========== */
+@media (max-width:767px){
+    .si-slider.product-slider .slider-interface {
+        position: relative;
+    }
+}
+
+@media (max-height:720px) {
+    .si-carousel.carousel-panoramic {
+        gap: 4.44vh;
+    }
+    .si-carousel.carousel-panoramic h2 {
+        font-size: 8vw;
+    }
+    .si-carousel.carousel-panoramic .carousel-frame p {
+        font-size: 4.4vw;
+        line-height: 1.3;
+    }
+}

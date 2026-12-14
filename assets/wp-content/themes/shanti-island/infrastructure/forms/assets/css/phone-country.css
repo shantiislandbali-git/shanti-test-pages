@@ -1,0 +1,144 @@
+/**
+ * Shanti — phone country-code select on site forms.
+ *
+ * SCOPE: the row that assets/js/phone-country.js builds around a lead form's phone
+ * (or combined "email or WhatsApp") input on every page except the WooCommerce
+ * checkout, which keeps its own .si-phone-* styles in commerce/checkout/checkout.css:
+ *
+ *     [🇮🇩 ⌄] +62 [phone digits…………]      [@ ⌄] [email or WhatsApp…]
+ *     ─────────────────────────────────      ────────────────────────────
+ *
+ * The row IS the field visually: the script copies the input's borders, radius,
+ * background, left padding, text colour and font onto the row (inline styles) and
+ * marks the input .shanti-phone-input, which strips those from the input. One
+ * underline or box therefore runs under flag, prefix and number, in the form's own
+ * colours. Sizes below are in em so they follow the input's font size at every
+ * breakpoint; the font size itself comes from Elementor's field styling.
+ *
+ * The native <select> is laid transparently over the flag so a click opens the
+ * browser's own country list (flags live in a <span>: Safari renders no emoji
+ * inside <option>s).
+ *
+ * DEPENDS ON: the .shanti-phone-enhanced class the script adds to the <form>. Until
+ * it is present (no JavaScript) the select stays visible in its own field group, so
+ * the country can still be chosen and the server still composes E.164.
+ */
+
+.shanti-phone-enhanced .elementor-field-group-phone_country_code {
+	display: none !important;
+}
+
+.shanti-phone-row {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* The row carries the field's border/background; the input goes bare inside it. */
+.shanti-phone-row .shanti-phone-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	padding-left: 0 !important;
+}
+
+/* Flag + chevron; the transparent select sits on top of both. */
+.shanti-phone-row .shanti-phone-country {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	padding-right: 0.55em; /* room for the chevron */
+	cursor: pointer;
+}
+
+.shanti-phone-row .shanti-phone-flag {
+	font-size: 0.9em;
+	line-height: 1.2;
+	white-space: nowrap;
+	user-select: none;
+}
+
+/* Email mode on the combined field: a text "@" at the field's own size. */
+.shanti-phone-row .shanti-phone-flag--email {
+	font-size: 1em;
+}
+
+.shanti-phone-row .shanti-phone-flag:empty::before {
+	content: "\1F310"; /* globe while no country is selected */
+	opacity: 0.4;
+}
+
+.shanti-phone-row .shanti-phone-country::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	top: 50%;
+	width: 0.22em;
+	height: 0.22em;
+	border-right: 1px solid currentColor;
+	border-bottom: 1px solid currentColor;
+	transform: translateY(-70%) rotate(45deg);
+	pointer-events: none;
+}
+
+.shanti-phone-row .shanti-phone-country select {
+	position: absolute;
+	inset: 0;
+	width: 100% !important;
+	height: 100%;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0;
+	cursor: pointer;
+	border: none !important;
+	background: transparent !important;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	box-shadow: none !important;
+}
+
+/* The transparent select is invisible, so show keyboard focus on its wrapper. */
+.shanti-phone-row .shanti-phone-country:focus-within {
+	outline: 1px dotted currentColor;
+	outline-offset: 2px;
+}
+
+.shanti-phone-row .shanti-phone-dial {
+	line-height: 1.2;
+	opacity: 0.5;
+	flex: 0 0 auto;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.shanti-phone-row .shanti-phone-dial:empty {
+	display: none;
+}
+
+.shanti-phone-hint {
+	display: block;
+	width: 100%;
+	margin-top: 0.4vh;
+	font-size: clamp(0.75rem, 0.9vw, 1.44rem);
+	line-height: 1.3;
+	opacity: 0.75;
+}
+
+.shanti-phone-hint[hidden] {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.shanti-phone-hint {
+		font-size: 3.1vw;
+		margin-top: 0.6vh;
+	}
+}
