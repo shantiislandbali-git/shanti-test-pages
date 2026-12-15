@@ -221,10 +221,19 @@
         goToHash(hash);
     });
 })();</script>
-<link rel="preload" as="image" href="https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001m.webp" media="(max-width: 767px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001.webp" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001m.webp" media="(max-width: 767px)" fetchpriority="high">
-<link rel="preload" as="image" href="https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero/TestVideoOnline001m.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero/TestVideoOnline001.webp" media="(min-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero/TestVideoOnline002m.webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="hero/TestVideoOnline002.webp" media="(min-width: 768px)" fetchpriority="high">
+<!-- Test copy 14.12: hero uses the 200-hour online page footage; first frames as posters (overrides product-trial.css) -->
+<style id="si-hero-200h-posters">
+body .si-hero-video{background-image:url('hero/TestVideoOnline001.webp')}
+body .si-hero .si-hero-crop .crop-element{background-image:url('hero/TestVideoOnline002.webp')}
+@media (max-width:767px){
+body .si-hero-video{background-image:url('hero/TestVideoOnline001m.webp')}
+body .si-hero .si-hero-crop .crop-element{background-image:url('hero/TestVideoOnline002m.webp')}
+}
+</style>
 <link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://shantiisland.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fshantiisland.com%2F8-hour-online-yoga-course%2F" />
 <link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://shantiisland.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fshantiisland.com%2F8-hour-online-yoga-course%2F&#038;format=xml" />
 <style id="wp-img-auto-sizes-contain-inline-css">
@@ -698,24 +707,14 @@ desktop to step fully in &lt;3  </span></p>				</div>
 				<div class="elementor-element elementor-element-1399d30 elementor-widget elementor-widget-html" data-id="1399d30" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
 					<div class="si-hero-crop">
   <video id="si-hero-fg" class="crop-element" preload="auto" autoplay muted loop playsinline>
-    <source src="https://media.shantiisland.com/8h-Online-YTT/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001.mp4" media="(min-width: 768px)" type="video/mp4">
-    <source src="https://media.shantiisland.com/8h-Online-YTT/ShantiIsland-TrialOnlineYTT-Hero-VideoFg001m.mp4" media="(max-width: 767px)" type="video/mp4">
+    <source src="https://shantiisland.com/wp-content/uploads/2026/08/TestVideoOnline002.mp4" media="(min-width: 768px)" type="video/mp4">
+    <source src="https://shantiisland.com/wp-content/uploads/2026/08/TestVideoOnline002m.mp4" media="(max-width: 767px)" type="video/mp4">
   </video>
 </div>
 <video id="si-hero-bg" class="si-hero-video" preload="auto" autoplay muted loop playsinline>
-  <source src="https://media.shantiisland.com/8h-Online-YTT/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001.mp4" media="(min-width: 768px)" type="video/mp4">
-  <source src="https://media.shantiisland.com/8h-Online-YTT/ShantiIsland-TrialOnlineYTT-Hero-VideoBg001m.mp4" media="(max-width: 767px)" type="video/mp4">
-</video>
-<script>
-(function () {
-  var m  = window.matchMedia('(max-width: 767px)').matches,
-      u  = 'https://shantiisland.com/wp-content/uploads/2026/10/ShantiIsland-TrialOnlineYTT-Hero-',
-      fg = document.getElementById('si-hero-fg'),
-      bg = document.getElementById('si-hero-bg');
-  if (fg) fg.poster = u + 'VideoFg001' + (m ? 'm' : '') + '.webp';
-  if (bg) bg.poster = u + 'VideoBg001' + (m ? 'm' : '') + '.webp';
-})();
-</script>				</div>
+  <source src="https://shantiisland.com/wp-content/uploads/2026/08/TestVideoOnline001.mp4" media="(min-width: 768px)" type="video/mp4">
+  <source src="https://shantiisland.com/wp-content/uploads/2026/08/TestVideoOnline001m.mp4" media="(max-width: 767px)" type="video/mp4">
+</video>				</div>
 		<div class="elementor-element elementor-element-834032b e-con-full e-flex e-con e-child" data-id="834032b" data-element_type="container" data-e-type="container" data-settings="{&quot;position&quot;:&quot;absolute&quot;}">
 		<div class="elementor-element elementor-element-b78d014 e-con-full e-flex e-con e-child" data-id="b78d014" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-df8c056 e-con-full e-flex e-con e-child" data-id="df8c056" data-element_type="container" data-e-type="container">
@@ -736,7 +735,7 @@ desktop to step fully in &lt;3  </span></p>				</div>
 								</div>
 				</div>
 				</div>
-		<div class="elementor-element elementor-element-620ebc3 e-con-full e-flex e-con e-child" data-id="620ebc3" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-620ebc3 e-con-full pointer-none e-flex e-con e-child" data-id="620ebc3" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-19b6057 e-con-full e-flex e-con e-child" data-id="19b6057" data-element_type="container" data-e-type="container">
 		<div class="elementor-element elementor-element-b0c5259 e-con-full e-flex e-con e-child" data-id="b0c5259" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-827012e elementor-view-default elementor-widget elementor-widget-icon" data-id="827012e" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
@@ -746,8 +745,8 @@ desktop to step fully in &lt;3  </span></p>				</div>
 		</div>
 						</div>
 				<div class="elementor-element elementor-element-0b74b41 elementor-widget elementor-widget-heading" data-id="0b74b41" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<p class="elementor-heading-title elementor-size-default">Shanti Island — Yoga Retreat Centre <br>
--8.5065163, 115.286492</p>				</div>
+					<p class="elementor-heading-title elementor-size-default">Handara Golf &amp; Resort Bali <br>
+-8.2452551, 115.1613579</p>				</div>
 				</div>
 		<div class="elementor-element elementor-element-fb79d5b e-con-full si-slider-hero e-flex e-con e-child" data-id="fb79d5b" data-element_type="container" data-e-type="container">
 				<div class="elementor-element elementor-element-e647aae elementor-widget elementor-widget-spacer" data-id="e647aae" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">

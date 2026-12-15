@@ -287,3 +287,37 @@ html:root {
 	--shanti-site-icon-sound-on: url('../../core/assets/icons/ShantiIsland_Site-Icon-SoundOn.svg');
 	--shanti-site-icon-sound-off: url('../../core/assets/icons/ShantiIsland_Site-Icon-SoundOff.svg');
 }
+
+/* ===================== H. HERO "ONLINE AND OFFLINE" TAG ===================== */
+/* Owner 14.12: title says "Hybrid", plus a small glass tag above it. Uses the theme's .si-tag. */
+.si-hero .si-hero-eyebrow {
+	margin-bottom: 1.11vw !important;
+}
+.si-hero .si-hero-eyebrow .si-tag {
+	display: inline-flex;
+	width: max-content;
+	font-family: "Oracle Cyrillic", Sans-serif;
+	font-size: 0.97vw;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	color: #fff;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(0, 0, 0, 0.22) !important;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+}
+@media (max-width: 767px) {
+	/* the tag and the 4th title line push the Join button onto the location label: take the space from the top padding */
+	/* (section D sets 184px from Figma; the Figma title had 3 lines and no tag) */
+	body .si-hero .elementor-element.elementor-element-77f52a64 {
+		padding-top: 112px !important;
+	}
+	.si-hero .si-hero-eyebrow {
+		margin-bottom: 2.05vw !important;
+	}
+	.si-hero .si-hero-eyebrow .si-tag {
+		font-size: 3.33vw;
+	}
+}
