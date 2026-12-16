@@ -28,6 +28,8 @@ def render_card(sub: Submission, review: Review, audit: Audit | None = None) -> 
         if audit.note_for_owner_ru:
             lines.append("Аудитор: " + audit.note_for_owner_ru)
     q = lambda t: "\n".join("> " + l for l in t.splitlines())
+    if review.submission_translation_ru:
+        lines += ["Работа студента (перевод):", q(review.submission_translation_ru)]
     if review.reply_to_student:
         if review.reply_translation_ru:
             lines += ["Ответ студенту (перевод для вас):", q(review.reply_translation_ru)]

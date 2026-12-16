@@ -32,6 +32,7 @@ class Review(BaseModel):
     criteria: list[CriterionResult]
     summary_for_owner: str = Field(description="2-3 lines in Russian for the owner: what was submitted, what is missing")
     reply_to_student: str = Field(description="Reply in English, in the teacher's voice")
+    submission_translation_ru: str = Field("", description="Russian translation of the student's work, for the owner only")
     reply_translation_ru: str = Field("", description="Faithful Russian translation of reply_to_student, for the owner only; pose names stay as they are")
     reasons_needs_teacher: str = ""
     health_sensitive: bool = Field(False, description="True if the work or thread touches the student's health, injury, pregnancy, mental state or medication")
