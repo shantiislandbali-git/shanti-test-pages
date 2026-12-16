@@ -26,6 +26,8 @@ Rules:
 - Never sign with a person's name. If you add a sign-off, use exactly: "Warmly, {signature}".
 - Do not mention AI, rubrics, scores or criteria IDs in the reply.
 - summary_for_owner is 2-3 short lines in Russian for the school owner.
+- reply_translation_ru is a faithful Russian translation of reply_to_student for the owner (pose names as is).
+  The student always gets the English reply.
 """.replace("{signature}", SIGNATURE)
 
 

@@ -179,3 +179,11 @@ def test_lms_reads_pending_topics_and_posts_note():
     lms.publish_review(555, "approved", "Lovely work", approved_by_owner=True)
     body = json.loads(calls[-1].content)
     assert body == {"decision": "approved", "note": "Lovely work"}
+
+
+def test_card_shows_russian_translation_first():
+    s = sub("reflection-approve.json")
+    r = Review(verdict="approve", confidence="high", criteria=[], summary_for_owner="ок",
+               reply_to_student="Lovely work.", reply_translation_ru="Прекрасная работа.")
+    card = render_card(s, r)
+    assert card.index("Прекрасная работа.") < card.index("Lovely work.")

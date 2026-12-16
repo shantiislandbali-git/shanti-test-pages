@@ -27,12 +27,15 @@ def render_card(sub: Submission, review: Review, audit: Audit | None = None) -> 
         lines += [f"- {i.detail_ru}" for i in audit.issues]
         if audit.note_for_owner_ru:
             lines.append("Аудитор: " + audit.note_for_owner_ru)
+    q = lambda t: "\n".join("> " + l for l in t.splitlines())
     if review.reply_to_student:
-        quoted = "\n".join("> " + l for l in review.reply_to_student.splitlines())
-        lines += ["Черновик ответа студенту:", quoted]
+        if review.reply_translation_ru:
+            lines += ["Ответ студенту (перевод для вас):", q(review.reply_translation_ru)]
+        lines += ["Что уйдёт студенту (английский):", q(review.reply_to_student)]
     if audit and audit.suggested_reply:
-        quoted = "\n".join("> " + l for l in audit.suggested_reply.splitlines())
-        lines += ["Вариант аудитора:", quoted]
+        if audit.suggested_reply_ru:
+            lines += ["Вариант аудитора (перевод):", q(audit.suggested_reply_ru)]
+        lines += ["Вариант аудитора (английский):", q(audit.suggested_reply)]
     if review.verdict == "approve" or review.verdict == "approve_with_notes":
         lines.append("После «Принять» LMS сама откроет следующий модуль, когда приняты все задания модуля.")
     lines.append("Действия: Отправить как есть · Исправить текст · Поменять вердикт · Отдать учителю")

@@ -32,6 +32,7 @@ Check, in this order:
 
 Status: "pass" if nothing needs changing; "fix" if the reply or verdict must change (give suggested_reply);
 "escalate_owner" for health topics or anything you are unsure a teacher should send.
+If you give suggested_reply, also give suggested_reply_ru, its Russian translation for the owner.
 Write issues and note_for_owner_ru in Russian, short and plain.
 """.replace("{signature}", SIGNATURE)
 

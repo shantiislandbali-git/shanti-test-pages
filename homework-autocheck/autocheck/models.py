@@ -32,6 +32,7 @@ class Review(BaseModel):
     criteria: list[CriterionResult]
     summary_for_owner: str = Field(description="2-3 lines in Russian for the owner: what was submitted, what is missing")
     reply_to_student: str = Field(description="Reply in English, in the teacher's voice")
+    reply_translation_ru: str = Field("", description="Faithful Russian translation of reply_to_student, for the owner only; pose names stay as they are")
     reasons_needs_teacher: str = ""
     health_sensitive: bool = Field(False, description="True if the work or thread touches the student's health, injury, pregnancy, mental state or medication")
     owner_explanation_ru: str = Field("", description="If health_sensitive: in Russian, what the student wrote, why it is sensitive, what the options are and which one you recommend")
@@ -47,5 +48,6 @@ class Audit(BaseModel):
     status: Literal["pass", "fix", "escalate_owner"]
     issues: list[AuditIssue] = []
     suggested_reply: str = Field("", description="Corrected reply in English if status is fix; empty otherwise")
+    suggested_reply_ru: str = Field("", description="Russian translation of suggested_reply, for the owner only")
     note_for_owner_ru: str = Field("", description="1-3 lines in Russian for the owner")
     auditor: str = "offline"
