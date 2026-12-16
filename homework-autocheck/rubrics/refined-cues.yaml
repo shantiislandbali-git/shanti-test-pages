@@ -1,0 +1,17 @@
+topic: Refined Cues
+module: 2
+task: >
+  Refined cues for the sequences taught so far: Hatha Surya Namaskar, Ashtanga Surya A,
+  the forward folds from the alignment sessions, and the inversion class
+  (lotus, shoulder stand sequence, forearm stand, headstand, guided Savasana).
+criteria:
+  - id: coverage
+    text: All listed sequences/poses are covered.
+    weight: 3
+  - id: refined
+    text: Cues are clearer than the first submission - breath first, one to three refinements per pose.
+    weight: 2
+  - id: safety_inversions
+    text: Inversions include safety cues (neck, entry/exit, options).
+    weight: 2
+approve_if: "Coverage complete and inversions have safety cues."

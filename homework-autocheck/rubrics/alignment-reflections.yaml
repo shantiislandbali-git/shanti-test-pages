@@ -1,0 +1,14 @@
+topic: Alignment Reflections
+module: 2
+task: Written reflections or cue sheets linked to the two alignment and adjustment sessions.
+criteria:
+  - id: both_sessions
+    text: Covers both alignment and adjustment sessions.
+    weight: 2
+  - id: safety
+    text: Safety points - announce before touching, use a towel, offer options, ask about injuries, consent for adjustments and first-timers.
+    weight: 3
+  - id: consistent
+    text: No contradictions (e.g. two opposite instructions for the same pose); flag them as a question.
+    weight: 1
+approve_if: "Both sessions covered and safety points present."

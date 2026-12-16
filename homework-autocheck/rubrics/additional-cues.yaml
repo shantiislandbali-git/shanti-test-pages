@@ -1,0 +1,17 @@
+topic: Additional Cues
+module: 1
+task: Write additional cues for any one of the three sun salutations, pose by pose.
+criteria:
+  - id: one_sequence_named
+    text: One sequence is chosen and named (Hatha, Surya A or Surya B).
+    weight: 3
+  - id: pose_by_pose
+    text: Cues are organised pose by pose through the whole sequence, including the way back up.
+    weight: 3
+  - id: one_to_three
+    text: One to three additional cues per pose (alignment, safety, feeling, energetic), built from the ground up.
+    weight: 2
+  - id: spoken_words
+    text: Written as the actual words to say ("Heels reaching down"), not instructions to self ("Remind students...").
+    weight: 2
+approve_if: "A named sequence with cues for most poses."
