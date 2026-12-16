@@ -1,12 +1,14 @@
 """Approval card shown to the owner before anything reaches the student (Russian UI)."""
-from .models import Review, Submission
+from .models import Audit, Review, Submission
 
 VERDICT_RU = {"approve": "Принять", "approve_with_notes": "Принять с замечаниями",
-              "revision": "На доработку", "needs_teacher": "Отдать учителю"}
+              "revision": "На доработку", "needs_teacher": "Отдать учителю",
+              "needs_owner": "Тема здоровья: решает владелец"}
 CONF_RU = {"high": "высокая", "medium": "средняя", "low": "низкая"}
+AUDIT_RU = {"pass": "пройден", "fix": "нужна правка", "escalate_owner": "к владельцу"}
 
 
-def render_card(sub: Submission, review: Review) -> str:
+def render_card(sub: Submission, review: Review, audit: Audit | None = None) -> str:
     missed = [c for c in review.criteria if not c.met]
     lines = [
         f"**Домашка #{sub.id} · {sub.lesson or ''} / {sub.topic} · попытка {sub.attempt}**",
@@ -14,12 +16,24 @@ def render_card(sub: Submission, review: Review) -> str:
         f"Кратко: {review.summary_for_owner}",
         f"Вердикт агента: **{VERDICT_RU[review.verdict]}** · уверенность: {CONF_RU[review.confidence]}",
     ]
+    if review.health_sensitive:
+        lines.append("⚠️ Здоровье: " + (review.owner_explanation_ru or "есть тема здоровья, прочитайте работу."))
     if missed:
         lines.append("Не выполнено: " + "; ".join(f"{c.id} ({c.note})" for c in missed))
     if review.reasons_needs_teacher:
         lines.append("Почему учителю: " + review.reasons_needs_teacher)
+    if audit:
+        lines.append(f"Аудит перед отправкой: **{AUDIT_RU[audit.status]}**")
+        lines += [f"- {i.detail_ru}" for i in audit.issues]
+        if audit.note_for_owner_ru:
+            lines.append("Аудитор: " + audit.note_for_owner_ru)
     if review.reply_to_student:
         quoted = "\n".join("> " + l for l in review.reply_to_student.splitlines())
         lines += ["Черновик ответа студенту:", quoted]
+    if audit and audit.suggested_reply:
+        quoted = "\n".join("> " + l for l in audit.suggested_reply.splitlines())
+        lines += ["Вариант аудитора:", quoted]
+    if review.verdict == "approve" or review.verdict == "approve_with_notes":
+        lines.append("После «Принять» LMS сама откроет следующий модуль, когда приняты все задания модуля.")
     lines.append("Действия: Отправить как есть · Исправить текст · Поменять вердикт · Отдать учителю")
     return "\n".join(lines)

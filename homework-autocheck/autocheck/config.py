@@ -15,6 +15,8 @@ class Settings:
     wp_app_password: str = os.environ.get("WP_APP_PASSWORD", "")  # WordPress application password
     model: str = os.environ.get("AUTOCHECK_MODEL", "claude-opus-5-5")
     effort: str = os.environ.get("AUTOCHECK_EFFORT", "high")
+    audit_model: str = os.environ.get("AUDIT_MODEL", "claude-opus-5-5")   # separate call, separate prompt
+    audit_effort: str = os.environ.get("AUDIT_EFFORT", "high")
     rubrics_dir: Path = Path(os.environ.get("RUBRICS_DIR", ROOT / "rubrics"))
     style_file: Path = Path(os.environ.get("STYLE_FILE", ROOT / "style" / "teacher-voice.example.md"))
     course_texts_dir: Path | None = Path(os.environ["COURSE_TEXTS_DIR"]) if os.environ.get("COURSE_TEXTS_DIR") else None

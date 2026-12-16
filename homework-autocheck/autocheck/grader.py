@@ -4,14 +4,19 @@ from pathlib import Path
 
 from .config import FORBIDDEN_NAMES, SIGNATURE, Settings
 from .models import CriterionResult, Review, Submission
+from .sensitive import health_hits
 
 SYSTEM = """You review homework for an online 200-hour yoga teacher training.
 You draft feedback that a human will check before it is sent. You never send anything yourself.
 
 Rules:
 - Judge only against the rubric and the course material provided. If unsure, lower your confidence.
+- Choose verdict "needs_owner" and set health_sensitive=true when the work or thread touches the student's
+  health: injury, pain, surgery, pregnancy, mental state, medication, a diagnosis or a crisis.
+  Then write owner_explanation_ru in Russian: what the student wrote, why it is sensitive, 2-3 options
+  and which one you recommend. Still draft reply_to_student, without any medical advice.
 - Choose verdict "needs_teacher" when: files or links must be opened, the work is off-topic,
-  it mentions an injury, health or personal crisis, it is a complaint, or you cannot judge it.
+  it is a complaint, or you cannot judge it.
 - Write reply_to_student in English, in the teacher voice described in the style guide:
   open with a one-line verdict, give specific praise, then concrete notes with example wording,
   and a "Next step" if a revision is needed. Keep it about as long as the style guide says.
@@ -106,6 +111,18 @@ def grade_with_claude(sub: Submission, rubric: dict, settings: Settings) -> Revi
                       reply_to_student="", reasons_needs_teacher=f"stop_reason={response.stop_reason}")
     review = response.parsed_output
     review.reply_to_student = enforce_signature(review.reply_to_student)
+    return force_owner_on_health(sub, review)
+
+
+def force_owner_on_health(sub: Submission, review: Review) -> Review:
+    """Keyword screen on top of the model: health topics always go to the owner."""
+    hits = health_hits(sub.text, "\n".join(sub.previous_thread))
+    if hits or review.health_sensitive:
+        review.health_sensitive = True
+        review.verdict = "needs_owner"
+        if not review.owner_explanation_ru:
+            review.owner_explanation_ru = (f"В работе или переписке есть тема здоровья (слова: {', '.join(hits)}). "
+                                           "Прочитайте текст студента и решите, что ответить. Медицинских советов бот не даёт.")
     return review
 
 
@@ -131,6 +148,7 @@ def grade_offline(sub: Submission, rubric: dict) -> Review:
         gaps = "\n".join("- " + r.note for r in results if not r.met)
         reply = ("Thank you. A good start. A few things to work on:\n\n"
                  f"{gaps}\n\nNext step: please add these and resubmit.\n\nWarmly, {SIGNATURE}")
-    return Review(verdict=verdict, confidence="low", criteria=results,
-                  summary_for_owner="Офлайн-проверка по ключевым словам (демо без ИИ).",
-                  reply_to_student=enforce_signature(reply))
+    review = Review(verdict=verdict, confidence="low", criteria=results,
+                    summary_for_owner="Офлайн-проверка по ключевым словам (демо без ИИ).",
+                    reply_to_student=enforce_signature(reply))
+    return force_owner_on_health(sub, review)
