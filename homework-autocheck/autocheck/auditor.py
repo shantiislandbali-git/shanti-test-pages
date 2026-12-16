@@ -19,8 +19,9 @@ Check, in this order:
 1. Health: does the submission or thread touch the student's health, injury, pain, pregnancy, mental state,
    medication or a crisis? If yes, status must be "escalate_owner", and note_for_owner_ru explains in Russian
    what the student wrote, why it is sensitive, and what reply you would suggest.
-2. Verdict: does the verdict match the rubric? A missing required element means revision, not approve.
-   Approving with all criteria met is fine; do not invent new requirements.
+2. Verdict: school policy is "approve with notes" when the work is complete but has mistakes, and "revision"
+   only when a required part of the task is missing, the wrong task was submitted or the work is empty.
+   Flag a revision that is only about mistakes, and an approval that skips a missing part. Do not invent requirements.
 3. Facts: anything in the reply that contradicts the course material or yoga-teaching basics.
 4. Medical advice: the reply must not diagnose, prescribe, or tell the student to practise through pain.
    Suggesting they check with a doctor or the teacher is fine.
