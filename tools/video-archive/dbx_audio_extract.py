@@ -59,7 +59,7 @@ class HttpSource(Source):
 
     def _request(self, headers):
         path = self.url.path + (("?" + self.url.query) if self.url.query else "")
-        for attempt in range(6):
+        for attempt in range(10):
             try:
                 c = self._conn()
                 h = dict(self.extra); h.update(headers)
@@ -71,11 +71,13 @@ class HttpSource(Source):
                 if r.status in (401,) and hasattr(self, "on_401"):
                     self.on_401(); continue
                 if r.status in (429, 500, 502, 503, 504):
-                    time.sleep(2 ** attempt); continue
+                    ra = r.getheader("Retry-After")
+                    time.sleep(float(ra) if ra and ra.replace(".", "").isdigit() else min(2 ** attempt, 60))
+                    continue
                 raise RuntimeError(f"HTTP {r.status}: {data[:300]!r}")
             except (http.client.HTTPException, OSError) as e:
                 self.local.c = None
-                if attempt == 5:
+                if attempt == 9:
                     raise
                 time.sleep(2 ** attempt)
         raise RuntimeError("too many retries")
