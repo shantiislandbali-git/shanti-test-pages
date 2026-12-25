@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="{{ROOT}}/elements/elements.css">
+<style>
+:root{ {{VARS}} }
+body{margin:0;background:#000}
+.canvas{background:var(--plate)}
+.photo-wrap{position:absolute;overflow:hidden}
+.photo{background-image:url("{{PHOTO}}");background-position:{{FOCUS}}}
+.el-plate{display:block}
+.plate-in{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap)}
+.el-badge{position:static;color:var(--on-plate);font-size:var(--gs);border-width:calc(var(--gs)*.06)}
+.el-headline{position:static;color:var(--on-plate);font-size:var(--hs);width:100%}
+.el-sub{position:static;color:var(--on-plate);font-size:var(--bs);width:92%}
+.row{display:flex;align-items:center;gap:var(--gap);width:100%}
+.col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap);width:100%}
+.el-button{position:relative;flex:none;height:var(--bh);padding:0 calc(var(--bh)*.53);font-size:var(--bs)}
+.el-note{position:static;flex:1;font-size:var(--ns);line-height:1.25;color:var(--on-plate)}
+.el-mark{width:var(--ms);height:var(--ms);right:var(--padr);top:var(--padt);background:none;-webkit-mask:none;mask:none}
+.head{display:contents}
+.hide-sub .el-sub,.hide-note .el-note,.hide-badge .el-badge,.hide-mark .el-mark{display:none}
+/* stack: фото сверху, плашка снизу */
+.stack .photo-wrap{left:0;top:0;right:0;height:calc(var(--H)*1px - var(--ph))}
+.stack .el-plate{left:0;right:0;bottom:0;height:var(--ph)}
+.stack .plate-in{left:calc(var(--sl)*1px);right:calc(var(--sr)*1px);top:var(--padt);bottom:calc(var(--sb)*1px)}
+/* overlay: фото на весь кадр, заголовок крупно в спокойной зоне, внизу тёмная карточка с кнопкой */
+.overlay .photo-wrap{inset:0}
+.overlay .el-plate{inset:0;background:none}
+.overlay .plate-in{left:calc(var(--sl)*1px);right:calc(var(--sr)*1px);top:calc(var(--st)*1px);bottom:calc(var(--sb)*1px);justify-content:space-between}
+.overlay .el-badge,.overlay .el-headline{color:var(--dark)}
+.overlay .head{display:flex;flex-direction:column;gap:var(--gap);align-items:flex-start;width:100%}
+.overlay .row{background:var(--plate);color:var(--on-plate);border-radius:calc(var(--bh)*.5);padding:calc(var(--bh)*.22);padding-right:calc(var(--bh)*.45)}
+.overlay .el-sub{display:none}
+/* split: плашка сбоку (flip: слева фото) */
+.split .photo-wrap{top:0;bottom:0;width:calc(var(--W)*1px - var(--pw))}
+.split .el-plate{top:0;bottom:0;width:var(--pw)}
+.split:not(.flip) .photo-wrap{right:0}.split:not(.flip) .el-plate{left:0}
+.split.flip .photo-wrap{left:0}.split.flip .el-plate{right:0}
+.split .plate-in{left:var(--padl);right:var(--padr);top:var(--padt);bottom:var(--padt);justify-content:center}
+.split.light{--on-plate:var(--dark)}
+.compact .plate-in{gap:calc(var(--gap)*.6)}
+</style></head><body>
+<div class="canvas {{CLASSES}}" id="c" style="{{CSSVARS}}">
+ <div class="photo-wrap" data-photo><div class="photo" data-motion="settle" data-delay="0" data-dur="6"></div></div>
+ <div class="el-plate" data-solid data-motion="{{PLATEMOTION}}" data-delay=".5" data-dur=".9">
+  <div class="el-mark-holder"></div>
+  <div class="plate-in">
+   <div class="head"><div class="el-badge" data-safe data-motion="pop" data-delay="1.0" data-dur=".5">{{BADGE}}</div>
+   <div class="el-headline" data-safe data-motion="mask-up" data-delay="1.2" data-dur=".9">{{HEADLINE}}</div></div>
+   <div class="el-sub" data-safe data-motion="rise" data-delay="1.8" data-dur=".8">{{SUB}}</div>
+   <div class="{{ROWCLASS}}"><div class="el-button" data-safe data-motion="pop" data-delay="2.1" data-dur=".5"><span data-motion="pulse" style="position:absolute;inset:0;border-radius:999px"></span>{{CTA}}</div>
+   <div class="el-note" data-safe data-motion="fade" data-delay="2.5" data-dur=".8">{{NOTE}}</div></div>
+  </div>
+  <img class="el-mark" data-mark src="{{ROOT}}/assets/brand/{{MARK}}" data-motion="breathe" style="position:absolute">
+ </div>
+</div>
+<script src="{{ROOT}}/motions/motions.js"></script>
+</body></html>

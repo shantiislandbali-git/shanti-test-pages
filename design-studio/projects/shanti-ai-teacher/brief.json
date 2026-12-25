@@ -1,0 +1,312 @@
+{
+ "_note": "Проба студии v0.2 (25.12). Тексты v1 промо-треда (черновик, ждёт OK владельца); «I see you move» убрано: Shanti пока не проверяет позу. Фото c1 без лица, до Photoshop.",
+ "plate": "dark",
+ "on_plate": "sand",
+ "photo": "hero-4x5.jpg",
+ "figures": {
+  "hero-4x5.jpg": {
+   "size": [
+    1080,
+    1350
+   ],
+   "keep": [
+    370,
+    385,
+    800,
+    1010
+   ],
+   "head": [
+    430,
+    830,
+    680,
+    1010
+   ]
+  },
+  "hero-wide.jpg": {
+   "size": [
+    2880,
+    1800
+   ],
+   "keep": [
+    1650,
+    85,
+    2470,
+    1300
+   ],
+   "head": [
+    1790,
+    920,
+    2250,
+    1270
+   ]
+  },
+  "hero-tall.jpg": {
+   "size": [
+    780,
+    1688
+   ],
+   "keep": [
+    150,
+    695,
+    590,
+    1400
+   ],
+   "head": [
+    190,
+    1150,
+    460,
+    1400
+   ]
+  }
+ },
+ "motion_seconds": 6,
+ "badge": "AI yoga teacher",
+ "headline": "Let your shoulders drop.",
+ "sub": "I guide you by voice, one gentle cue at a time.",
+ "cta": "Practice with Shanti",
+ "note": "I’m Shanti, an AI yoga teacher. One free class.",
+ "formats": {
+  "feed-4x5": {
+   "layout": "stack",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 50%",
+   "plate_h": 40,
+   "hide": [
+    "sub"
+   ],
+   "motion": true,
+   "sizes": {
+    "padt": 30,
+    "gap": 18
+   }
+  },
+  "square-1x1": {
+   "layout": "stack",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 53%",
+   "plate_h": 40,
+   "hide": [
+    "sub",
+    "badge"
+   ],
+   "sizes": {
+    "hs": 88,
+    "gap": 16,
+    "padt": 40
+   }
+  },
+  "wide-1200x628": {
+   "layout": "split",
+   "photo": "hero-wide.jpg",
+   "focus": "100% 50%",
+   "plate_w": 46,
+   "rowcol": true,
+   "sizes": {
+    "hs": 60,
+    "bs": 28,
+    "ns": 28,
+    "gs": 28,
+    "bh": 68,
+    "gap": 16,
+    "ms": 60
+   }
+  },
+  "leaderboard-728x90": {
+   "layout": "split",
+   "flip": true,
+   "compact": true,
+   "photo": "hero-wide.jpg",
+   "focus": "100% 0%",
+   "plate_w": 72.5,
+   "hide": [
+    "sub",
+    "note",
+    "mark"
+   ],
+   "u": 1,
+   "sizes": {
+    "hs": 22,
+    "bs": 14,
+    "gs": 13,
+    "bh": 36,
+    "gap": 22,
+    "pad": 14,
+    "padt": 6
+   }
+  },
+  "mobile-banner-320x100": {
+   "layout": "split",
+   "flip": true,
+   "compact": true,
+   "compactcol": true,
+   "photo": "hero-wide.jpg",
+   "focus": "100% 50%",
+   "plate_w": 73.75,
+   "hide": [
+    "sub",
+    "note",
+    "mark",
+    "button"
+   ],
+   "u": 1,
+   "sizes": {
+    "hs": 21,
+    "bs": 12,
+    "gs": 11,
+    "bh": 26,
+    "gap": 6,
+    "pad": 8,
+    "padt": 6
+   }
+  },
+  "web-hero-1440": {
+   "layout": "split",
+   "photo": "hero-wide.jpg",
+   "focus": "100% 50%",
+   "plate_w": 46,
+   "rowcol": true,
+   "sizes": {
+    "hs": 76,
+    "bs": 26,
+    "ns": 22,
+    "gs": 22,
+    "bh": 64,
+    "gap": 22,
+    "ms": 72,
+    "pad": 96,
+    "padt": 64
+   }
+  },
+  "web-hero-390": {
+   "layout": "stack",
+   "photo": "hero-tall.jpg",
+   "focus": "50% 74%",
+   "plate_h": 32,
+   "hide": [
+    "sub",
+    "mark"
+   ],
+   "rowcol": true,
+   "u": 0.361,
+   "sizes": {
+    "hs": 34,
+    "bs": 15,
+    "ns": 13,
+    "gs": 13,
+    "bh": 44,
+    "gap": 10,
+    "padt": 16
+   }
+  },
+  "web-block-1440": {
+   "layout": "split",
+   "flip": true,
+   "light": true,
+   "plate": "sand",
+   "mark": "symbol-dark.svg",
+   "photo": "hero-wide.jpg",
+   "focus": "81% 50%",
+   "plate_w": 50,
+   "rowcol": true,
+   "sizes": {
+    "hs": 68,
+    "bs": 26,
+    "ns": 22,
+    "gs": 22,
+    "bh": 64,
+    "gap": 22,
+    "ms": 72,
+    "pad": 96,
+    "padt": 64
+   }
+  },
+  "web-block-390": {
+   "layout": "stack",
+   "light": true,
+   "plate": "sand",
+   "mark": "symbol-dark.svg",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 57%",
+   "plate_h": 46,
+   "hide": [
+    "note",
+    "mark"
+   ],
+   "rowcol": true,
+   "u": 0.361,
+   "sizes": {
+    "hs": 34,
+    "bs": 15,
+    "ns": 13,
+    "gs": 13,
+    "bh": 44,
+    "gap": 10,
+    "padt": 16
+   }
+  },
+  "feed-4x5-overlay": {
+   "base": "feed-4x5",
+   "layout": "overlay",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 0%",
+   "hide": [
+    "sub",
+    "mark",
+    "badge"
+   ],
+   "motion": true,
+   "sizes": {
+    "hs": 88,
+    "gap": 22,
+    "bh": 92,
+    "bs": 36,
+    "ns": 34
+   }
+  },
+  "collage-4x5": {
+   "base": "feed-4x5",
+   "layout": "collage",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 55%",
+   "photo2": "hand-fabric-4x5.jpg",
+   "focus2": "50% 40%",
+   "photo3": "foot-mat-4x5.jpg",
+   "focus3": "50% 50%",
+   "hide": [
+    "mark"
+   ],
+   "motion": true,
+   "css": "#p1{left:calc(var(--sl)*1px);top:calc(var(--u)*350);width:calc(var(--u)*560);height:calc(var(--u)*700)} #p2{left:calc(var(--u)*680);top:calc(var(--u)*350);width:calc(var(--u)*320);height:calc(var(--u)*310)} #p3{left:calc(var(--u)*680);top:calc(var(--u)*690);width:calc(var(--u)*320);height:calc(var(--u)*360)} .el-mark{left:calc(var(--u)*900);top:calc(var(--st)*1px)}",
+   "sizes": {
+    "hs": 92,
+    "gap": 22,
+    "bh": 92,
+    "bs": 36,
+    "ns": 34,
+    "ms": 84
+   }
+  },
+  "story-9x16": {
+   "layout": "collage",
+   "photo": "hero-4x5.jpg",
+   "focus": "50% 50%",
+   "photo2": "hand-fabric-4x5.jpg",
+   "focus2": "50% 40%",
+   "photo3": "foot-mat-4x5.jpg",
+   "focus3": "50% 50%",
+   "hide": [
+    "mark"
+   ],
+   "motion": true,
+   "css": "#p1{left:calc(var(--sl)*1px);top:calc(var(--u)*485);width:calc(var(--u)*560);height:calc(var(--u)*560)} #p2{left:calc(var(--u)*665);top:calc(var(--u)*485);width:calc(var(--u)*350);height:calc(var(--u)*265)} #p3{left:calc(var(--u)*665);top:calc(var(--u)*780);width:calc(var(--u)*350);height:calc(var(--u)*265)} .el-mark{left:calc(var(--u)*880);top:calc(var(--st)*1px)}",
+   "sizes": {
+    "hs": 92,
+    "gap": 22,
+    "bh": 92,
+    "bs": 36,
+    "ns": 34,
+    "ms": 84
+   }
+  }
+ }
+}

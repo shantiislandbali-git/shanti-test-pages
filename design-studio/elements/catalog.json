@@ -1,0 +1,10 @@
+{"version":"0.1","elements":[
+{"id":"headline","use":"заголовок 2–5 слов, Ginto Nord Medium −2%, 90%","params":["text","x","y","w","size","color"]},
+{"id":"sub","use":"подзаголовок/пояснение до 25 слов, Oracle Book","params":["text","x","y","w","size"]},
+{"id":"plate","use":"цветная плашка (один цвет на макет)","params":["x","y","w","h","color"]},
+{"id":"button","use":"кнопка-капсула, одна на макет","params":["text","x","y","h","size"]},
+{"id":"badge","use":"бейдж «AI yoga teacher» и подобные","params":["text","x","y","size"]},
+{"id":"mark","use":"знак-мандала без надписи, цвет текста","params":["x","y","s","color"]},
+{"id":"note","use":"мелкая строка (честность AI, оговорки)","params":["text","x","y","w","size"]},
+{"id":"footer","use":"знак слева, сайт справа","params":["site","x","y","w"]}
+],"todo":["рамка фото","блок цены","стрелка/линия-указатель","сетка 6 колонок как слой-проверка"]}
